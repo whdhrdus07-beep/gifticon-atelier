@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎟️ 기프티콘 아틀리에 · 진짜 관리 &amp; 나만의 가짜 기프티콘 만들기</title>
+<meta name="description" content="김경환 님의 기프티콘 아틀리에. 진짜 기프티콘은 만료일을 챙기고 이메일로 알림 받고, 사진으로 나만의 가짜 기프티콘을 만들어 PNG로 저장해요.">
+<meta name="theme-color" content="#fbf3e9">
+<meta property="og:title" content="🎟️ 기프티콘 아틀리에">
+<meta property="og:description" content="진짜 기프티콘은 잊지 않게, 가짜 기프티콘은 예쁘게 🎁 사진으로 나만의 기프티콘을 만들어요.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8452c'/%3E%3Cpath d='M14 22h36v7a4 4 0 0 0 0 8v7H14v-7a4 4 0 0 0 0-8z' fill='%23fff7ea'/%3E%3Cpath d='M32 24v18' stroke='%23e8452c' stroke-width='3' stroke-dasharray='3 3'/%3E%3Cpath d='M20 29h6M20 35h6M38 29h6M38 35h6' stroke='%23e8452c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   🎟️ 기프티콘 아틀리에 — 따뜻한 크림 & 기프티콘 레드
+   ========================================================= */
+:root{
+  --bg:#fbf3e9;
+  --bg-2:#fff9f2;
+  --card:#ffffff;
+  --card-2:#fff5ea;
+  --text:#2a211d;
+  --text-2:#5b4c43;
+  --muted:#9b8a7d;
+  --line:#ecdccd;
+  --line-soft:#f5ebe0;
+  --accent:#e8452c;
+  --accent-2:#f4a43c;
+  --accent-soft:rgba(232,69,44,.08);
+  --gold:#c9962d;
+  --green:#1e9b6c;
+  --green-soft:rgba(30,155,108,.12);
+  --red:#d9372b;
+  --red-soft:rgba(217,55,43,.12);
+  --orange:#e07a1f;
+  --orange-soft:rgba(224,122,31,.13);
+  --blue:#3b77d1;
+  --shadow:0 1px 0 rgba(80,50,20,.03), 0 14px 34px -24px rgba(80,50,20,.35);
+  --shadow-lg:0 26px 60px -24px rgba(80,50,20,.45);
+  --radius:18px;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(900px 520px at 94% -12%, rgba(244,164,60,.18), transparent 60%),
+    radial-gradient(760px 520px at -12% 10%, rgba(232,69,44,.08), transparent 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.62;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(232,69,44,.22)}
+[hidden]{display:none !important}
+h1,h2,h3,p{margin:0}
+
+/* ---------- 패밀리 바 ---------- */
+.famwrap{position:relative;z-index:2;padding:14px 0 2px}
+.famrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.famrow .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-right:2px}
+.famrow a{
+  display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  color:var(--text-2);font-size:11.5px;font-weight:650;text-decoration:none;white-space:nowrap;
+  transition:color .16s,border-color .16s,background .16s,transform .16s;
+}
+.famrow a:hover{color:var(--text);border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+.famrow a.on{color:#fff;border-color:transparent;background:linear-gradient(150deg,var(--accent),#c2301c);box-shadow:0 10px 22px -12px rgba(232,69,44,.9)}
+.famrow a .e{font-size:12px;line-height:1}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 110px}
+
+/* ---------- 헤더 ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,#ff7452,#e8452c);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 10px 22px -12px rgba(232,69,44,.9);flex:none}
+.t1{font-size:20px;font-weight:850;letter-spacing:-.03em;line-height:1.2}
+.t2{font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.top-note{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.55;flex:none}
+.top-note b{color:var(--text-2);font-weight:800}
+
+/* ---------- 탭 ---------- */
+.tabs{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;-webkit-appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);color:var(--text-2);border-radius:14px;
+  padding:11px 16px;font:inherit;font-size:13.5px;font-weight:750;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s,box-shadow .15s,transform .15s;
+}
+.tab:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.tab.on{background:linear-gradient(150deg,var(--accent),#c9351f);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(232,69,44,.85)}
+.tab .tlock{font-size:11px;display:none;opacity:.9}
+html:not(.hwani-owner) .tab .tlock{display:inline}
+.tab.on .tlock{display:none}
+
+/* ---------- 카드·섹션 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sec{padding:16px 16px 15px}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.sec-n{display:inline-flex;width:22px;height:22px;border-radius:8px;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex:none}
+.sec-sub{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted)}
+.hint{font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
+.lbl{font-size:11.5px;font-weight:700;color:var(--text-2)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+.note code{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:5px;background:var(--bg-2);word-break:break-all}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid transparent;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s,box-shadow .12s,border-color .12s,background .12s,color .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(150deg,var(--accent),#d0361f);color:#fff;box-shadow:0 10px 22px -12px rgba(232,69,44,.85)}
+.btn.soft{background:var(--accent-soft);color:var(--accent);border-color:rgba(232,69,44,.25)}
+.btn.ghost{background:var(--card);color:var(--text-2);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--text)}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:9px}
+.btn.big{padding:13px 16px;font-size:14px}
+.btn.ok{background:var(--green-soft);color:#147a54;border-color:rgba(30,155,108,.3)}
+.btn.warn{background:var(--orange-soft);color:#a85a10;border-color:rgba(224,122,31,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ---------- 탭1 · 만들기 ---------- */
+.maker-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:18px;align-items:start}
+.editor{display:grid;gap:13px;min-width:0}
+.preview-col{position:sticky;top:14px;display:grid;gap:13px;min-width:0}
+.drop{border:1.5px dashed #e0c9b5;border-radius:14px;background:var(--bg-2);padding:18px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:#fff3ea}
+.drop-ic{font-size:26px;line-height:1}
+.drop-t{font-size:13px;font-weight:700;margin-top:4px}
+.drop-s{font-size:11px;color:var(--muted);margin-top:2px}
+.drop .btn{margin-top:9px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;flex-wrap:wrap}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.sample{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 5px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;font:inherit;font-size:11px;font-weight:700;color:var(--text-2);transition:border-color .15s,box-shadow .15s}
+.sample img{width:100%;height:52px;object-fit:cover;border-radius:8px;display:block}
+.sample:hover{border-color:var(--accent)}
+.sample.on{border-color:var(--accent);background:#fff3ea;box-shadow:0 0 0 3px var(--accent-soft)}
+.zoomrow{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+.zoomrow input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.frm-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld-wide{grid-column:1/-1}
+.fld>span{font-size:11.5px;font-weight:700;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.fld>span em{font-style:normal;font-weight:600;font-size:10.5px;color:var(--muted)}
+.fld input,.fld select,.fld textarea{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:13.5px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;min-width:0}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.fld input::placeholder{color:#c0b1a4}
+.bc-row{display:flex;gap:7px;align-items:center}
+.bc-row input{flex:1;font-family:var(--mono);letter-spacing:.05em}
+.bc-row .btn{flex:none}
+.fld-err{font-size:11.5px;color:var(--red);font-weight:600;line-height:1.4}
+.fld-err:empty{display:none}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tcard{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg-2);cursor:pointer;text-align:left;font:inherit;min-width:0;transition:border-color .15s,box-shadow .15s}
+.tcard:hover{border-color:#d9bfa9}
+.tcard.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tcard .tsw{width:34px;height:34px;border-radius:10px;flex:none;border:1px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-size:15px}
+.tcard .tn{font-size:12px;font-weight:800;color:var(--text);line-height:1.3}
+.tcard .td{font-size:10.5px;color:var(--muted);line-height:1.3}
+.badge-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--text-2);cursor:pointer;position:relative}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch-ui{width:36px;height:21px;border-radius:999px;background:#e2d3c5;position:relative;transition:background .15s;flex:none}
+.switch-ui::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.switch input:checked + .switch-ui{background:var(--accent)}
+.switch input:checked + .switch-ui::after{transform:translateX(15px)}
+.switch input:focus-visible + .switch-ui{box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--bg-2);color:var(--text-2);border-radius:999px;padding:7px 11px;font:inherit;font-size:11.5px;font-weight:750;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#mBadgeTypes.off{opacity:.45;pointer-events:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1 1 auto}
+
+.preview-card{padding:14px}
+.preview-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;margin-bottom:10px}
+.preview-h .hint{font-size:11px;font-weight:600;color:var(--muted)}
+.canvas-wrap{max-width:360px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--bg-2);box-shadow:0 18px 40px -22px rgba(80,40,10,.55);cursor:grab;touch-action:none}
+.canvas-wrap.dragging{cursor:grabbing}
+.canvas-wrap canvas{display:block;width:100%;height:auto}
+.preview-note{margin:9px 0 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.5}
+.saved-card{padding:14px}
+.saved-list{display:grid;gap:8px}
+.saved-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:13px;background:var(--bg-2)}
+.saved-thumb{width:46px;height:74px;border-radius:7px;object-fit:cover;flex:none;border:1px solid var(--line);background:#fff}
+.saved-info{flex:1;min-width:0}
+.saved-name{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-meta{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.empty{padding:18px 10px;text-align:center;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:var(--bg-2)}
+
+/* ---------- 운영자 잠금 카드 ---------- */
+.lockcard{display:flex;justify-content:center;padding:36px 0 18px}
+.lockcard-inner{width:100%;max-width:500px;background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:22px;padding:30px 24px 24px;text-align:center;box-shadow:var(--shadow-lg)}
+.lock-ic{font-size:34px;line-height:1;margin-bottom:10px}
+.lockcard h2{margin:0 0 8px;font-size:18.5px;letter-spacing:-.02em;color:var(--text)}
+.lockcard p{margin:0 0 16px;font-size:13px;line-height:1.7;color:var(--text-2)}
+.lock-steps{display:grid;gap:6px;font-size:12px;line-height:1.5;color:var(--muted);text-align:left}
+.lock-steps span{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.lock-steps code{font-family:var(--mono);font-size:11.5px;padding:1px 6px;border-radius:6px;background:#fdeee3;color:var(--accent)}
+html.hwani-owner .lockcard{display:none !important}
+html.hwani-owner .visitor-note{display:none !important}
+
+/* ---------- 탭2 · 진짜 보관함 ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{display:flex;align-items:center;gap:11px;padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.stat-ic{font-size:21px;width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.stat.warn .stat-ic{background:var(--orange-soft)}
+.stat.ok .stat-ic{background:var(--green-soft)}
+.stat-n{font-size:22px;font-weight:850;line-height:1.1;letter-spacing:-.02em}
+.stat-l{font-size:11.5px;color:var(--muted);font-weight:700}
+.vault-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:160px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:13px;outline:none;color:var(--text)}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search::placeholder{color:#c0b1a4}
+.vault-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.vcard[data-status="used"]{opacity:.84}
+.vthumb{position:relative;height:118px;background:linear-gradient(140deg,var(--card-2),#ffe9d6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover}
+.vthumb .vemo{font-size:40px;filter:saturate(.9)}
+.vthumb .vribbon{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.94);color:var(--text-2);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.vbody{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.vtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.vbrand{font-size:11px;font-weight:750;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbadge{flex:none;font-size:11px;font-weight:850;padding:3px 9px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--text-2);letter-spacing:.01em}
+.dbadge.d-orange{background:var(--orange-soft);border-color:rgba(224,122,31,.35);color:#b4590c}
+.dbadge.d-red{background:var(--red-soft);border-color:rgba(217,55,43,.35);color:var(--red)}
+.dbadge.d-used{background:var(--green-soft);border-color:rgba(30,155,108,.3);color:#147a54}
+.vname{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.vmeta{font-size:11.5px;color:var(--text-2);line-height:1.5}
+.vmeta b{font-weight:800;color:var(--text)}
+.vmeta.memo{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
+.vacts .btn{flex:1 1 auto;padding:7px 8px;font-size:11.5px}
+
+/* ---------- 모달 ---------- */
+.modal{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:rgba(40,22,10,.5);padding:16px;backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-card{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.modal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-h h3{margin:0;font-size:15.5px;font-weight:850}
+.modal-h .x{background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;padding:4px 8px;line-height:1}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.modal .fld{margin-bottom:11px}
+.modal .frm-grid{margin-bottom:11px}
+.modal .frm-grid .fld{margin-bottom:0}
+.va-img-prev{display:flex;align-items:center;gap:8px;margin-top:7px}
+.va-img-prev img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* ---------- 탭3 · 이메일 알림 ---------- */
+.email-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.routine{display:flex;gap:12px;padding:13px;border-radius:14px;background:linear-gradient(150deg,#fff3e6,#ffe9d6);border:1px solid #f3d9c0}
+.routine-ic{font-size:23px;width:44px;height:44px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px -8px rgba(120,60,10,.4)}
+.routine-t{font-size:13.5px;font-weight:850}
+.routine-d{font-size:12px;color:var(--text-2);line-height:1.6;margin-top:2px}
+.routine-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:750;background:rgba(255,255,255,.85);border:1px solid #f0d3b6;color:#8a5a2b}
+.checks{display:flex;gap:7px;flex-wrap:wrap}
+.ck{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:0;height:0}
+.ck span{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg-2);font-size:12px;font-weight:800;color:var(--muted);transition:border-color .15s,background .15s,color .15s}
+.ck span::before{content:"○";font-size:11px}
+.ck input:checked + span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ck input:checked + span::before{content:"●"}
+.ck input:focus-visible + span{box-shadow:0 0 0 3px var(--accent-soft)}
+.alert-sum{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--text-2)}
+.alert-sum b{color:var(--text)}
+.actions-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mail-meta{display:grid;gap:6px;padding:11px 13px;border-radius:12px 12px 0 0;background:#fff7ef;border:1px solid var(--line);border-bottom:none;font-size:12px}
+.mail-meta div{display:flex;gap:8px;min-width:0}
+.mail-meta span{flex:none;width:58px;color:var(--muted);font-weight:700}
+.mail-meta b{font-weight:750;word-break:break-all;min-width:0}
+.mail-body{margin:0;padding:14px 14px 16px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#fff;font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--text);white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.mail-note{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+
+/* ---------- 토스트 ---------- */
+#gaToast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);z-index:2147483001;max-width:calc(100vw - 32px);
+  padding:9px 15px;border-radius:999px;background:rgba(42,33,29,.95);color:#fff;border:1px solid rgba(255,255,255,.14);
+  font:600 12.5px/1.35 var(--sans);letter-spacing:.1px;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+#gaToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:900px){
+  .maker-grid{grid-template-columns:1fr}
+  .preview-col{position:static;order:-1}
+  .email-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 12px 110px}
+  .famrow .ft{display:none}
+  .top{flex-wrap:wrap;padding:10px 0 6px}
+  .top-note{text-align:left}
+  .t1{font-size:18px}
+  .t2{font-size:11.5px}
+  .tabs{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .tab{padding:9px 12px;font-size:12.5px}
+  .stat-grid{grid-template-columns:1fr;gap:7px}
+  .stat{padding:11px 13px}
+  .vault-grid{grid-template-columns:1fr}
+  .lockcard{padding:24px 0 16px}
+  .lockcard-inner{padding:24px 16px 18px;border-radius:18px}
+  .lockcard h2{font-size:16.5px}
+  .sec{padding:14px 13px 13px}
+  .actions .btn{flex:1 1 100%}
+}
+@media (max-width:520px){
+  .frm-grid{grid-template-columns:1fr}
+  .theme-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+<!-- HWANI_OWNER_GUARD_CSS -->
+<style>
+/* ===== 화니 본인 전용 · 운영자 모드 =====
+   - [data-owner-only] 요소(운영자 전용 탭: 유튜브·아카이브·일러스트 아틀리에·포트폴리오·설정 등)는 운영자 모드에서만 표시
+   - 패밀리 바 자체는 누구에게나 그대로 보이고, 운영자 모드가 꺼지면 운영자 전용 탭(data-owner-only)만 숨김
+   - #hwaniOwnerBadge 는 이 브라우저에서 한 번이라도 운영자 인증을 거친 경우(html.hwani-owner-capable)에만 표시
+   - 배지 터치: 불 켜짐(금빛 🔓) ↔ 불 꺼짐(회색 🔒) 토글 */
+[data-owner-only]{display:none !important}
+html.hwani-owner [data-owner-only]{display:inline-flex !important}
+html.hwani-owner details[data-owner-only]{display:block !important}
+html:not(.hwani-owner) .owner-only{display:none !important}
+html:not(.hwani-owner-capable) #hwaniOwnerBadge{display:none !important}
+html.hwani-owner-capable #hwaniOwnerBadge{display:inline-flex !important}
+#hwaniOwnerToast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:2147483000;max-width:calc(100vw - 32px);
+  padding:9px 15px;border-radius:999px;background:rgba(18,20,28,.95);color:#fff;border:1px solid rgba(255,255,255,.16);
+  font:600 12.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  letter-spacing:.2px;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+#hwaniOwnerToast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerToast{transition:none}}
+#hwaniOwnerBadge{
+  position:fixed;right:16px;bottom:108px;z-index:9990;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:5px;margin:0;
+  padding:5px 11px;border-radius:999px;-webkit-appearance:none;appearance:none;
+  border:1px solid rgba(231,215,95,.55);background:rgba(19,24,33,.92);color:#f4ecb8;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:.2px;white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);text-decoration:none;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+/* 불 켜짐 — 금빛 테두리 + 은은한 빛무리 */
+html.hwani-owner #hwaniOwnerBadge{box-shadow:0 0 0 3px rgba(231,215,95,.14),0 8px 24px rgba(0,0,0,.32)}
+#hwaniOwnerBadge:hover,#hwaniOwnerBadge:focus-visible{transform:translateY(-1px);border-color:#e7d75f;background:rgba(31,38,52,.96);outline:none}
+/* 불 꺼짐 — 회색·어두운 톤으로 남아 있고, 다시 터치하면 불이 켜져요 */
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge{
+  border-color:rgba(255,255,255,.16);background:rgba(19,24,33,.72);color:#8f9bac;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:hover,
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
+  border-color:rgba(231,215,95,.72);color:#f4ecb8;background:rgba(31,38,52,.96);
+}
+#hwaniOwnerBadge::after{
+  content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);
+  width:max-content;max-width:min(250px,calc(100vw - 32px));
+  padding:7px 10px;border-radius:9px;background:rgba(12,15,22,.97);color:#eef2f7;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px -12px rgba(0,0,0,.8);
+  font-size:11.5px;font-weight:600;line-height:1.45;letter-spacing:.1px;text-align:left;white-space:normal;
+  opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;
+}
+#hwaniOwnerBadge:hover::after,#hwaniOwnerBadge:focus-visible::after{opacity:1;transform:translateY(0)}
+@media (max-width:420px){
+  #hwaniOwnerBadge{right:12px;bottom:100px;padding:4px 10px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerBadge,#hwaniOwnerBadge::after{transition:none}}
+</style>
+<!-- /HWANI_OWNER_GUARD_CSS -->
+</head>
+<body>
+<div class="wrap">
+  <div class="famwrap">
+    <nav class="famrow" aria-label="패밀리 사이트">
+      <span class="ft">FAMILY</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/"><span class="e">🗺️</span>빌드잇 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/cut-atelier/"><span class="e">🎬</span>컷 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/ai-atelier/"><span class="e">🧠</span>AI 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/beauty-atelier/"><span class="e">💄</span>뷰티 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/font-atelier/"><span class="e">🔤</span>폰트 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cafe-atelier/"><span class="e">☕</span>카페 아틀리에</a>
+      <a class="on" href="./" aria-current="page"><span class="e">🎟️</span>기프티콘 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/youtube-atelier/" data-owner-only hidden><span class="e">📺</span>유튜브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden><span class="e">🗄️</span>아카이브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/illustration-atelier/" data-owner-only hidden><span class="e">🎨</span>일러스트 아틀리에</a>
+      <a href="https://hwani-portfolio.vercel.app" data-owner-only hidden><span class="e">💼</span>포트폴리오</a>
+      <a href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer"><span class="e">📝</span>블로그</a>
+    </nav>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎟️</div>
+      <div>
+        <div class="t1">기프티콘 아틀리에</div>
+        <div class="t2">진짜 기프티콘 관리 · 나만의 가짜 기프티콘 만들기</div>
+      </div>
+    </div>
+    <div class="top-note">
+      오늘 <b id="todayLabel">—</b><br>
+      <span class="owner-only">사용 전 <b id="topUnused">—</b> · 사용완료 <b id="topUsed">—</b></span>
+      <span class="visitor-note">🎁 진짜는 잊지 않게, 가짜는 예쁘게</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="기프티콘 아틀리에 탭">
+    <button class="tab on" type="button" role="tab" id="tab-maker" data-tab="maker" aria-selected="true" aria-controls="panel-maker">🎁 나만의 기프티콘 만들기</button>
+    <button class="tab" type="button" role="tab" id="tab-vault" data-tab="vault" aria-selected="false" aria-controls="panel-vault">🎟️ 진짜 기프티콘 보관함 <span class="tlock" aria-hidden="true">🔒</span></button>
+    <button class="tab" type="button" role="tab" id="tab-email" data-tab="email" aria-selected="false" aria-controls="panel-email">📧 이메일 만료 알림 <span class="tlock" aria-hidden="true">🔒</span></button>
+  </nav>
+
+  <!-- ═══════════════ 탭 1 · 나만의 기프티콘 만들기 (공개) ═══════════════ -->
+  <section class="panel" id="panel-maker" role="tabpanel" aria-labelledby="tab-maker">
+    <div class="maker-grid">
+      <div class="editor">
+        <div class="card sec">
+          <div class="sec-h"><span class="sec-n">1</span> 사진 넣기 <span class="sec-sub">업로드 · 드래그 · 샘플</span></div>
+          <div class="drop" id="mDrop" tabindex="0" role="button" aria-label="사진 선택 또는 여기로 끌어다 놓기">
+            <div class="drop-ic" aria-hidden="true">🖼️</div>
+            <div class="drop-t">사진을 끌어다 놓거나 눌러서 선택</div>
+            <div class="drop-s">JPG · PNG 등 이미지 · 크게 넣어도 자동으로 줄여서 써요</div>
+            <button type="button" class="btn ghost sm" id="mPickBtn">📷 사진 선택</button>
+          </div>
+          <input type="file" id="mFile" accept="image/*" hidden>
+          <div class="row-between">
+            <span class="lbl">샘플 이미지</span>
+            <span class="hint" id="mPhotoInfo">샘플을 골라 보세요</span>
+          </div>
+          <div class="samples" id="mSamples"></div>
+          <div class="zoomrow">
+            <label class="lbl" for="mZoom">사진 확대</label>
+            <input type="range" id="mZoom" min="1" max="2.5" step="0.05" value="1" aria-label="사진 확대">
+            <span class="hint">미리보기를 드래그하면 사진 위치를 옮길 수 있어요</span>
+          </div>
+        </div>
+
+        <div class="card sec">
+          <div class="sec-h"><span class="sec-n">2</span> 기프티콘 내용</div>
+          <div class="frm-grid">
+            <label class="fld"><span>브랜드 · 카페명</span><input id="mBrand" type="text" maxlength="18" placeholder="스타벅스" autocomplete="off"></label>
+            <label class="fld"><span>상품명</span><input id="mTitle" type="text" maxlength="30" placeholder="아이스 아메리카노 T" autocomplete="off"></label>
+            <label class="fld"><span>교환처</span><input id="mPlace" type="text" maxlength="34" placeholder="전국 스타벅스 매장" autocomplete="off"></label>
+            <label class="fld"><span>유효기간</span><input id="mExpiry" type="date"></label>
+            <label class="fld fld-wide"><span>바코드 번호 <em>12~16자리 숫자</em></span>
+              <div class="bc-row">
+                <input id="mBarcode" type="text" inputmode="numeric" maxlength="16" placeholder="1234 5678 9012 3456" autocomplete="off">
+                <button type="button" class="btn ghost sm" id="mRand">🎲 랜덤 번호</button>
+              </div>
+              <span class="fld-err" id="mBarcodeErr" role="alert"></span>
+            </label>
+            <label class="fld fld-wide"><span>한마디 메모 <em>선택</em></span><input id="mMemo" type="text" maxlength="40" placeholder="생일 축하해! 오늘 커피 한 잔 ☕" autocomplete="off"></label>
+          </div>
+        </div>
+
+        <div class="card sec">
+          <div class="sec-h"><span class="sec-n">3</span> 테마 · 장식</div>
+          <div class="theme-grid" id="mThemes" role="radiogroup" aria-label="디자인 테마"></div>
+          <div class="badge-row">
+            <label class="switch"><input type="checkbox" id="mBadgeOn" checked><span class="switch-ui"></span><span>장식 배지</span></label>
+            <div class="chips" id="mBadgeTypes" role="radiogroup" aria-label="장식 배지 문구">
+              <button type="button" class="chip on" data-badge="GIFT FOR YOU">GIFT FOR YOU</button>
+              <button type="button" class="chip" data-badge="SPECIAL COUPON">SPECIAL COUPON</button>
+              <button type="button" class="chip" data-badge="LIMITED">LIMITED</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary big" id="mDownload">📥 이미지로 저장 (PNG)</button>
+          <button type="button" class="btn soft big" id="mSave">💾 내 보관함에 저장</button>
+          <button type="button" class="btn ghost big" id="mReset">🆕 새로 만들기</button>
+        </div>
+      </div>
+
+      <aside class="preview-col">
+        <div class="card preview-card">
+          <div class="preview-h"><span>👀 실시간 미리보기</span><span class="hint">720 × 1160 px</span></div>
+          <div class="canvas-wrap" id="mCanvasWrap"><canvas id="mCanvas" width="720" height="1160" aria-label="가짜 기프티콘 미리보기"></canvas></div>
+          <p class="preview-note">※ 재미로 만드는 가짜 기프티콘이에요. 실제로 사용할 수 없어요.</p>
+        </div>
+        <div class="card saved-card">
+          <div class="preview-h"><span>💾 내가 만든 가짜 기프티콘</span><span class="hint" id="mSavedCount">0개</span></div>
+          <div class="saved-list" id="mSavedList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 2 · 진짜 기프티콘 보관함 (운영자 전용) ═══════════════ -->
+  <section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+    <div class="lockcard" id="vaultLock">
+      <div class="lockcard-inner">
+        <div class="lock-ic" aria-hidden="true">🔒</div>
+        <h2>운영자 모드에서 열리는 개인 기프티콘 보관함입니다</h2>
+        <p>실제 기프티콘 내역은 운영자 모드에서만 보여요. 운영자 모드를 켜면 만료일·D-day·사용 상태를 바로 확인할 수 있어요.</p>
+        <div class="lock-steps">
+          <span>① 주소 뒤에 <code>?owner=1</code> 을 붙여 열기</span>
+          <span>② 오른쪽 아래 <b>🔄 동기화</b> → 🔐 운영자 PIN 인증</span>
+          <span>③ <code>Ctrl/Cmd + Shift + P</code> · 패밀리 바 라벨 5번 클릭</span>
+        </div>
+      </div>
+    </div>
+    <div class="owner-only" id="vaultBody">
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-ic" aria-hidden="true">🎟️</div><div><div class="stat-n" id="statUnused">0</div><div class="stat-l">사용 전</div></div></div>
+        <div class="stat warn"><div class="stat-ic" aria-hidden="true">⏰</div><div><div class="stat-n" id="statSoon">0</div><div class="stat-l">D-30 이내 임박</div></div></div>
+        <div class="stat ok"><div class="stat-ic" aria-hidden="true">✅</div><div><div class="stat-n" id="statUsed">0</div><div class="stat-l">사용완료</div></div></div>
+      </div>
+      <div class="vault-bar">
+        <div class="chips" id="vaultFilters" role="group" aria-label="상태 필터">
+          <button class="chip on" type="button" data-filter="all">전체</button>
+          <button class="chip" type="button" data-filter="unused">사용 전</button>
+          <button class="chip" type="button" data-filter="soon">만료 임박</button>
+          <button class="chip" type="button" data-filter="used">사용완료</button>
+        </div>
+        <input type="search" id="vaultSearch" class="search" placeholder="🔍 이름 · 브랜드 · 메모 검색" aria-label="기프티콘 검색" autocomplete="off">
+        <button class="btn primary" id="vaultAddBtn" type="button">+ 기프티콘 추가</button>
+      </div>
+      <div class="vault-grid" id="vaultGrid"></div>
+      <div class="empty" id="vaultEmpty" hidden>조건에 맞는 기프티콘이 없어요.</div>
+      <p class="note">노션 <b>기프티콘 사용기간</b> DB(<code>c1ab81aa-5534-4be0-85a9-ffcd4dc78f43</code>)의 미사용 5건과 최근 사용완료 2건이 초기 데이터로 들어 있어요. 여기서 바꾼 상태와 새로 추가한 쿠폰은 이 브라우저(<code>ga.vault.v1</code>)에 저장돼요.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 3 · 이메일 만료 알림 (운영자 전용) ═══════════════ -->
+  <section class="panel" id="panel-email" role="tabpanel" aria-labelledby="tab-email" hidden>
+    <div class="lockcard" id="emailLock">
+      <div class="lockcard-inner">
+        <div class="lock-ic" aria-hidden="true">🔒</div>
+        <h2>운영자 모드에서 열리는 이메일 만료 알림 설정입니다</h2>
+        <p>만료 알림 기준일과 받는 이메일, 발송될 메일 미리보기는 운영자 모드에서만 볼 수 있어요.</p>
+        <div class="lock-steps">
+          <span>① 주소 뒤에 <code>?owner=1</code> 을 붙여 열기</span>
+          <span>② 오른쪽 아래 <b>🔄 동기화</b> → 🔐 운영자 PIN 인증</span>
+          <span>③ <code>Ctrl/Cmd + Shift + P</code> · 패밀리 바 라벨 5번 클릭</span>
+        </div>
+      </div>
+    </div>
+    <div class="owner-only" id="emailBody">
+      <div class="email-grid">
+        <div class="card sec">
+          <div class="sec-h"><span class="sec-n">1</span> 매일 오전 10시 자동 점검 루틴</div>
+          <div class="routine">
+            <div class="routine-ic" aria-hidden="true">🎟️</div>
+            <div>
+              <div class="routine-t">🎟️ 노션 기프티콘 만료 알림</div>
+              <div class="routine-d">매일 10:00에 노션 <b>기프티콘 사용기간</b> DB를 조회해서, D-14 이내로 들어온 미사용 쿠폰만 골라 Gmail로 만료 알림 메일을 보내는 루틴이에요. 임박한 쿠폰이 없으면 조용히 지나가요.</div>
+              <div class="routine-tags"><span class="pill">매일 10:00</span><span class="pill">노션 DB 조회</span><span class="pill">Gmail 발송</span><span class="pill">임박 없으면 패스</span></div>
+            </div>
+          </div>
+          <div class="frm-grid" style="margin-top:14px">
+            <label class="fld fld-wide"><span>수신 이메일</span><input id="emTo" type="email" placeholder="whdhrdus07@gmail.com" autocomplete="email"></label>
+          </div>
+          <div class="lbl" style="margin:12px 0 6px">알림 기준일 <span class="hint" style="font-weight:600">· 남은 일수가 이 값에 닿거나 그 안으로 들어오면 알려요</span></div>
+          <div class="checks" id="emChecks" role="group" aria-label="알림 기준일">
+            <label class="ck"><input type="checkbox" value="14"><span>D-14</span></label>
+            <label class="ck"><input type="checkbox" value="7"><span>D-7</span></label>
+            <label class="ck"><input type="checkbox" value="3"><span>D-3</span></label>
+            <label class="ck"><input type="checkbox" value="1"><span>D-1</span></label>
+            <label class="ck"><input type="checkbox" value="0"><span>D-day</span></label>
+          </div>
+          <div class="alert-sum" id="emSummary" aria-live="polite"></div>
+          <div class="actions-inline">
+            <button class="btn primary" id="emSave" type="button">💾 알림 설정 저장</button>
+            <span class="hint" id="emSaved" role="status"></span>
+          </div>
+        </div>
+
+        <div class="card sec">
+          <div class="sec-h"><span class="sec-n">2</span> 이메일 미리보기 <span class="sec-sub">실제 발송 본문 형태</span></div>
+          <div class="mail-meta">
+            <div><span>받는 사람</span><b id="emPvTo">—</b></div>
+            <div><span>제목</span><b id="emPvSubject">—</b></div>
+          </div>
+          <pre class="mail-body" id="emPvBody"></pre>
+          <p class="mail-note" id="emPvNote"></p>
+          <div class="actions-inline">
+            <button class="btn soft" id="emCopy" type="button">📋 메일 본문 복사</button>
+            <a class="btn primary" id="emMailto" href="#">✉️ 메일 앱으로 바로 보내기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ 진짜 기프티콘 추가 모달 ═══════════════ -->
+<div class="modal" id="vaultAddModal" role="dialog" aria-modal="true" aria-labelledby="vaTitle">
+  <div class="modal-card">
+    <div class="modal-h">
+      <h3 id="vaTitle">🎟️ 기프티콘 추가</h3>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <label class="fld"><span>이름 *</span><input id="vaName" type="text" maxlength="40" placeholder="예: 스타벅스 아메리카노 T" autocomplete="off"></label>
+    <div class="frm-grid">
+      <label class="fld"><span>브랜드</span><input id="vaBrand" type="text" maxlength="20" placeholder="스타벅스" autocomplete="off"></label>
+      <label class="fld"><span>분류</span>
+        <select id="vaCategory">
+          <option value="카페">카페</option>
+          <option value="편의점">편의점</option>
+          <option value="생활">생활</option>
+          <option value="외식">외식</option>
+          <option value="배달">배달</option>
+          <option value="기타">기타</option>
+        </select>
+      </label>
+      <label class="fld"><span>만료일 *</span><input id="vaExpiry" type="date"></label>
+      <label class="fld"><span>바코드 / 메모</span><input id="vaMemo" type="text" maxlength="60" placeholder="바코드 번호나 메모" autocomplete="off"></label>
+    </div>
+    <label class="fld"><span>이미지 첨부 <em>선택 · 자동 리사이즈</em></span><input id="vaImage" type="file" accept="image/*"></label>
+    <div class="va-img-prev" id="vaImgPrev" hidden><img id="vaImgThumb" alt="첨부 이미지 미리보기"><button type="button" class="btn sm ghost" id="vaImgClear">지우기</button></div>
+    <div class="fld-err" id="vaErr" role="alert" style="margin-top:8px"></div>
+    <div class="modal-acts">
+      <button class="btn ghost" type="button" data-close>취소</button>
+      <button class="btn primary" id="vaSubmit" type="button">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   🎟️ 기프티콘 아틀리에 — 앱 스크립트
+   - 탭1: 나만의 가짜 기프티콘 만들기 (Canvas 720×1160 · PNG 저장 · 로컬 보관)
+   - 탭2: 진짜 기프티콘 보관함 (운영자 모드 전용 · ga.vault.v1)
+   - 탭3: 이메일 만료 알림 (운영자 모드 전용 · ga.email.v1 · 메일 미리보기)
+   ========================================================= */
+(function(){
+  'use strict';
+  window.__gaBootId = (window.__gaBootId || 0) + 1;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+  /* ── 저장소 키 (prefix ga.) ── */
+  var K_FAKE = 'ga.fakeList.v1';
+  var K_VAULT = 'ga.vault.v1';
+  var K_EMAIL = 'ga.email.v1';
+
+  function lsGetJson(k, def){
+    try{ var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; }
+  }
+  function lsSetJson(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ toast('저장 공간이 부족해요. 사진 크기를 줄이거나 오래된 항목을 지워 주세요.'); return false; }
+  }
+
+  /* ── 날짜 ── */
+  var WD = ['일','월','화','수','목','금','토'];
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function dateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+  function todayStr(){ return dateStr(new Date()); }
+  function addDaysStr(n){ var d = new Date(); d.setDate(d.getDate() + n); return dateStr(d); }
+  function parseDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if(!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    if(d.getFullYear() !== +m[1] || d.getMonth() !== +m[2]-1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function dayDiff(s){
+    var d = parseDate(s); if(!d) return null;
+    var t = new Date(); var a = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    return Math.round((d.getTime() - a.getTime()) / 86400000);
+  }
+  function fmtDot(s){ var d = parseDate(s); return d ? (d.getFullYear() + '.' + pad2(d.getMonth()+1) + '.' + pad2(d.getDate())) : '—'; }
+  function fmtDate(s){ var d = parseDate(s); return d ? (fmtDot(s) + ' (' + WD[d.getDay()] + ')') : '—'; }
+  function ddayText(d){ if(d > 0) return 'D-' + d; if(d === 0) return 'D-day'; return '만료 D+' + (-d); }
+
+  /* ── 토스트 ── */
+  var toastT = null;
+  function toast(msg){
+    var t = $('gaToast');
+    if(!t){ t = el('div'); t.id = 'gaToast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+  }
+  function copyText(text){
+    function legacy(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try{ ta.setSelectionRange(0, text.length); }catch(e){}
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      }catch(e){ return false; }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacy(); });
+      }
+    }catch(e){}
+    return Promise.resolve(legacy());
+  }
+
+  function isOwner(){ return !!document.documentElement && document.documentElement.classList.contains('hwani-owner'); }
+  function ownerOn(){
+    try{
+      if(document.documentElement.classList.contains('hwani-owner')) return true;
+      return localStorage.getItem('hwani_owner_mode') === '1';
+    }catch(e){ return false; }
+  }
+
+  /* =========================================================
+     이미지 리사이즈 (업로드 사진 → dataURL)
+     ========================================================= */
+  function resizeImageFile(file, maxSide, quality, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+        if(!w || !h){ cb(new Error('empty')); return; }
+        var sc = Math.min(1, maxSide / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        var x = c.getContext('2d');
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, cw, ch);
+        x.drawImage(im, 0, 0, cw, ch);
+        var out;
+        try{ out = c.toDataURL('image/jpeg', quality || 0.84); }
+        catch(e){ out = fr.result; }
+        cb(null, out, cw, ch);
+      };
+      im.onerror = function(){ cb(new Error('decode')); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(new Error('read')); };
+    fr.readAsDataURL(file);
+  }
+
+  /* =========================================================
+     탭 1 · 나만의 기프티콘 만들기
+     ========================================================= */
+  var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "Noto Sans KR", sans-serif';
+  var MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK KR", monospace';
+
+  var THEMES = {
+    yellow: { id:'yellow', name:'카카오 선물하기 옐로우', short:'선물하기 옐로우', emoji:'💛',
+      bg:'#FEE500', bg2:'#FFE63A', text:'#3B1E1E', sub:'#7A5A2A', accent:'#3B1E1E', accentText:'#FEE500',
+      line:'rgba(59,30,30,.28)', photoBg:'#FFEF8A', photoRing:'rgba(59,30,30,.16)', memoBg:'rgba(59,30,30,.08)', memoText:'#3B1E1E' },
+    green: { id:'green', name:'카페 그린', short:'카페 그린', emoji:'💚',
+      bg:'#F2F8F1', bg2:'#DDEFDD', text:'#173D2B', sub:'#4A6B5A', accent:'#1F7A52', accentText:'#FFFFFF',
+      line:'rgba(23,61,43,.24)', photoBg:'#D5EAD5', photoRing:'rgba(23,61,43,.14)', memoBg:'rgba(31,122,82,.10)', memoText:'#173D2B' },
+    black: { id:'black', name:'모던 블랙', short:'모던 블랙', emoji:'🖤',
+      bg:'#1A1A1F', bg2:'#282830', text:'#F6F1E7', sub:'#B9B3A8', accent:'#E7C873', accentText:'#1A1A1F',
+      line:'rgba(246,241,231,.24)', photoBg:'#2E2E38', photoRing:'rgba(231,200,115,.35)', memoBg:'rgba(231,200,115,.12)', memoText:'#F6F1E7' },
+    pink: { id:'pink', name:'파스텔 핑크', short:'파스텔 핑크', emoji:'🌸',
+      bg:'#FFE9F0', bg2:'#FFD3E1', text:'#5A2A3D', sub:'#8A5468', accent:'#E0608A', accentText:'#FFFFFF',
+      line:'rgba(90,42,61,.22)', photoBg:'#FFD0DE', photoRing:'rgba(90,42,61,.12)', memoBg:'rgba(224,96,138,.12)', memoText:'#5A2A3D' }
+  };
+  var THEME_ORDER = ['yellow', 'green', 'black', 'pink'];
+
+  /* 샘플 이미지 3종 (외부 요청 없이 인라인 SVG) */
+  var SAMPLE_SVG = {
+    coffee: {
+      name: '☕ 라떼', alt: '따뜻한 라떼 한 잔 샘플',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9dfb2"/><stop offset="1" stop-color="#c98b4b"/></linearGradient></defs><rect width="640" height="520" fill="url(#g)"/><circle cx="486" cy="104" r="96" fill="#ffeccd" opacity=".55"/><ellipse cx="320" cy="436" rx="232" ry="40" fill="#8a5a2b" opacity=".28"/><path d="M210 190h220v150a70 70 0 0 1-70 70h-80a70 70 0 0 1-70-70z" fill="#fff7ea"/><path d="M430 230h34a42 42 0 0 1 0 84h-34" fill="none" stroke="#fff7ea" stroke-width="20"/><ellipse cx="320" cy="192" rx="110" ry="26" fill="#6f4320"/><ellipse cx="320" cy="195" rx="92" ry="18" fill="#b97a3f"/><path d="M292 140c-14-22 14-32 0-56M340 140c-14-22 14-32 0-56" stroke="#fff7ea" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/><rect x="150" y="452" width="340" height="16" rx="8" fill="#8a5a2b" opacity=".35"/></svg>'
+    },
+    ribbon: {
+      name: '🎀 리본', alt: '분홍 선물 상자 샘플',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd7e6"/><stop offset="1" stop-color="#ff8fb3"/></linearGradient></defs><rect width="640" height="520" fill="url(#g2)"/><circle cx="120" cy="96" r="20" fill="#fff" opacity=".45"/><circle cx="540" cy="150" r="30" fill="#fff" opacity=".35"/><circle cx="98" cy="390" r="14" fill="#fff" opacity=".35"/><circle cx="548" cy="420" r="18" fill="#fff" opacity=".4"/><rect x="190" y="216" width="260" height="196" rx="18" fill="#fff"/><rect x="162" y="172" width="316" height="58" rx="14" fill="#ffe3ee"/><rect x="296" y="172" width="48" height="240" fill="#e85d86"/><path d="M320 174c-62-72-124-20-62 10 22 10 46 0 62-10zm0 0c62-72 124-20 62 10-22 10-46 0-62-10z" fill="#e85d86"/></svg>'
+    },
+    sunset: {
+      name: '🌅 노을', alt: '파스텔 노을 풍경 샘플',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7b5"/><stop offset=".55" stop-color="#ffb3c6"/><stop offset="1" stop-color="#8f7bd8"/></linearGradient></defs><rect width="640" height="520" fill="url(#s)"/><circle cx="320" cy="246" r="86" fill="#fff1c9"/><path d="M0 398c90-40 170-30 250 0s190 30 390-10v132H0z" fill="#6c5bb8" opacity=".85"/><path d="M0 438c120-30 230-20 330 8s200 10 310-14v88H0z" fill="#4a3f95"/><rect y="474" width="640" height="46" fill="#39327a"/><path d="M330 300c20-20 40-20 60 0M362 328c16-16 32-16 48 0" stroke="#7a6bc4" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'
+    }
+  };
+  var SAMPLES = {};
+  Object.keys(SAMPLE_SVG).forEach(function(k){
+    SAMPLES[k] = { name: SAMPLE_SVG[k].name, alt: SAMPLE_SVG[k].alt, src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SAMPLE_SVG[k].svg) };
+  });
+  var SAMPLE_ORDER = ['coffee', 'ribbon', 'sunset'];
+
+  /* 바코드 (Code-128 스타일: 시작·10종·종료 패턴, 막대·공백 너비 합 11 모듈) */
+  var BC_START = [2,1,1,2,1,4];
+  var BC_STOP = [2,3,3,1,1,1,2];
+  var BC_DIG = [
+    [2,1,2,2,2,2],[1,2,1,2,2,3],[1,2,2,2,1,3],[2,2,1,2,1,3],[2,2,2,1,1,3],
+    [1,1,3,2,2,2],[1,3,1,1,3,2],[1,3,1,2,3,1],[1,1,3,1,3,2],[2,2,2,2,1,2]
+  ];
+  function barcodeModules(digits){
+    var m = BC_START.slice();
+    for(var i = 0; i < digits.length; i++){
+      var p = BC_DIG[(+digits.charAt(i)) % 10];
+      for(var j = 0; j < 6; j++) m.push(p[j]);
+    }
+    return m.concat(BC_STOP);
+  }
+  function groupDigits(d){
+    var out = [];
+    for(var i = 0; i < d.length; i += 4) out.push(d.slice(i, i + 4));
+    return out.join(' ');
+  }
+
+  /* Canvas 그리기 도우미 */
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitSize(ctx, text, maxW, startPx, weight, family){
+    var px = startPx;
+    ctx.font = weight + ' ' + px + 'px ' + (family || FONT);
+    var w = ctx.measureText(text).width;
+    if(w > maxW && w > 0) px = Math.max(10, Math.floor(startPx * maxW / w));
+    ctx.font = weight + ' ' + px + 'px ' + (family || FONT);
+    return px;
+  }
+  function wrapLines(ctx, text, weight, px, family, maxW, maxLines){
+    ctx.font = weight + ' ' + px + 'px ' + (family || FONT);
+    var lines = [], cur = '';
+    for(var i = 0; i < text.length; i++){
+      var ch = text.charAt(i);
+      if(ch === '\n'){ lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if(ctx.measureText(test).width > maxW && cur){
+        lines.push(cur); cur = ch;
+        if(lines.length >= maxLines) break;
+      } else cur = test;
+    }
+    if(lines.length < maxLines && cur) lines.push(cur);
+    if(lines.length === maxLines){
+      // 남은 글자가 있으면 마지막 줄을 말줄임으로
+      var consumed = lines.join('').length;
+      if(consumed < text.replace(/\n/g,'').length){
+        var last = lines[maxLines-1];
+        while(last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+        lines[maxLines-1] = last + '…';
+      }
+    }
+    return lines;
+  }
+
+  /* ── 상태 ── */
+  function randBarcode(){
+    var s = '';
+    for(var i = 0; i < 16; i++){
+      var n = (i === 0) ? (1 + Math.floor(Math.random() * 9)) : Math.floor(Math.random() * 10);
+      s += String(n);
+    }
+    return s;
+  }
+  function defState(){
+    return {
+      editingId: null,
+      brand: '스타벅스', title: '아이스 아메리카노 T', place: '전국 스타벅스 매장',
+      expiry: addDaysStr(30), barcode: randBarcode(), memo: '오늘도 수고했어요 ☕',
+      theme: 'yellow', badgeOn: true, badgeText: 'GIFT FOR YOU',
+      photoSrc: SAMPLES.coffee.src, photoKey: 'coffee', photo: null,
+      zoom: 1, ox: 0, oy: 0
+    };
+  }
+  var state = defState();
+  var fakeList = [];
+
+  /* ── 사진 ── */
+  function photoGeo(){
+    var pw = 624, ph = 490;
+    var img = state.photo;
+    if(!img || !img.naturalWidth) return { dw:0, dh:0, maxOx:0, maxOy:0 };
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var base = Math.max(pw / iw, ph / ih) * state.zoom;
+    var dw = iw * base, dh = ih * base;
+    return { dw: dw, dh: dh, maxOx: Math.max(0, (dw - pw) / 2), maxOy: Math.max(0, (dh - ph) / 2) };
+  }
+  function loadPhoto(src, keepTransform){
+    if(!keepTransform){ state.zoom = 1; state.ox = 0; state.oy = 0; var z = $('mZoom'); if(z) z.value = 1; }
+    if(!src){ state.photo = null; state.photoSrc = ''; draw(); return; }
+    state.photoSrc = src;
+    var im = new Image();
+    im.onload = function(){ if(state.photoSrc === src){ state.photo = im; draw(); } };
+    im.onerror = function(){ if(state.photoSrc === src){ state.photo = null; draw(); } };
+    im.src = src;
+  }
+  function setSampleOn(key){
+    var btns = document.querySelectorAll('#mSamples .sample');
+    for(var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-sample') === key);
+  }
+
+  /* ── 그리기 ── */
+  function draw(){
+    var cv = $('mCanvas'); if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var th = THEMES[state.theme] || THEMES.yellow;
+    var brand = (state.brand || '브랜드명').trim() || '브랜드명';
+    var title = (state.title || '상품명을 입력하세요').trim() || '상품명을 입력하세요';
+    var place = (state.place || '전국 지정 매장').trim() || '전국 지정 매장';
+    var memo = (state.memo || '').trim();
+    var digits = String(state.barcode || '').replace(/\D/g, '');
+
+    /* 배경 */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, th.bg); g.addColorStop(1, th.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.13; ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(W - 30, 30, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.07;
+    ctx.beginPath(); ctx.arc(20, H - 20, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    /* 장식 배지 */
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    var badgeText = state.badgeOn ? (state.badgeText || 'GIFT FOR YOU') : '';
+    var badgeW = 0;
+    if(badgeText){
+      ctx.font = '800 24px ' + FONT;
+      var tw = ctx.measureText(badgeText).width;
+      var bw = Math.min(tw + 44, 360), bh = 52, bx = W - 48 - bw, by = 58;
+      badgeW = bw;
+      rr(ctx, bx, by, bw, bh, 26); ctx.fillStyle = th.accent; ctx.fill();
+      ctx.fillStyle = th.accentText; ctx.textAlign = 'center';
+      fitSize(ctx, badgeText, bw - 30, 24, '800');
+      ctx.fillText(badgeText, bx + bw / 2, by + 35);
+      ctx.textAlign = 'left';
+    }
+
+    /* 브랜드 */
+    var maxBrandW = W - 48 - 48 - (badgeW ? badgeW + 20 : 0);
+    ctx.fillStyle = th.text;
+    fitSize(ctx, brand, Math.max(120, maxBrandW), 54, '850');
+    ctx.fillText(brand, 48, 100);
+    ctx.globalAlpha = 0.9;
+    fitSize(ctx, 'E-GIFTICON', 300, 19, '700');
+    ctx.fillStyle = th.sub;
+    ctx.fillText('E-GIFTICON', 50, 131);
+    ctx.globalAlpha = 1;
+
+    /* 사진 영역 */
+    var px0 = 48, py0 = 150, pw = 624, ph = 490, pr = 30;
+    ctx.save(); rr(ctx, px0, py0, pw, ph, pr); ctx.clip();
+    ctx.fillStyle = th.photoBg; ctx.fillRect(px0, py0, pw, ph);
+    if(state.photo && state.photo.naturalWidth){
+      var geo = photoGeo();
+      var dxp = px0 + (pw - geo.dw) / 2 + state.ox * geo.maxOx;
+      var dyp = py0 + (ph - geo.dh) / 2 + state.oy * geo.maxOy;
+      ctx.drawImage(state.photo, dxp, dyp, geo.dw, geo.dh);
+    } else {
+      /* 기본 패턴: 부드러운 사선 줄무늬 + 선물 상자 */
+      ctx.save();
+      ctx.globalAlpha = 0.20; ctx.strokeStyle = th.accent; ctx.lineWidth = 26;
+      for(var sx = -ph; sx < pw + ph; sx += 110){
+        ctx.beginPath(); ctx.moveTo(px0 + sx, py0 + ph); ctx.lineTo(px0 + sx + ph, py0); ctx.stroke();
+      }
+      ctx.restore();
+      var cx = px0 + pw / 2, cy = py0 + ph / 2;
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      rr(ctx, cx - 92, cy - 42, 184, 132, 16); ctx.fillStyle = '#ffffff'; ctx.fill();
+      rr(ctx, cx - 112, cy - 78, 224, 44, 12); ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(cx - 18, cy - 78, 36, 168);
+      ctx.beginPath(); ctx.ellipse(cx - 42, cy - 92, 30, 20, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 42, cy - 92, 30, 20, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    rr(ctx, px0 + 2, py0 + 2, pw - 4, ph - 4, pr - 2);
+    ctx.lineWidth = 4; ctx.strokeStyle = th.photoRing; ctx.stroke();
+
+    /* 상품명 */
+    ctx.textAlign = 'left'; ctx.fillStyle = th.sub;
+    ctx.font = '700 21px ' + FONT;
+    ctx.fillText('상품명', 52, 692);
+    ctx.fillStyle = th.text;
+    var tpx = 45;
+    ctx.font = '800 ' + tpx + 'px ' + FONT;
+    var tWidth = ctx.measureText(title).width;
+    if(tWidth > 612) tpx = Math.max(28, Math.floor(tpx * 612 / tWidth));
+    var tLines = wrapLines(ctx, title, '800', tpx, FONT, 616, 2);
+    ctx.fillStyle = th.text; ctx.font = '800 ' + tpx + 'px ' + FONT;
+    var ty = 746;
+    for(var li = 0; li < tLines.length; li++){ ctx.fillText(tLines[li], 50, ty); ty += Math.round(tpx * 1.2); }
+
+    /* 절취선 */
+    ctx.save();
+    ctx.setLineDash([12, 10]); ctx.lineWidth = 3; ctx.strokeStyle = th.line;
+    ctx.beginPath(); ctx.moveTo(48, 834); ctx.lineTo(W - 48, 834); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = th.line;
+    ctx.beginPath(); ctx.arc(44, 834, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 44, 834, 7, 0, Math.PI * 2); ctx.fill();
+
+    /* 교환처 · 유효기간 */
+    ctx.fillStyle = th.sub; ctx.font = '700 19px ' + FONT;
+    ctx.fillText('교환처', 52, 868);
+    ctx.fillText('유효기간', 382, 868);
+    ctx.fillStyle = th.text;
+    fitSize(ctx, place, 300, 26, '750');
+    ctx.fillText(place, 52, 902);
+    var expTxt = state.expiry ? (fmtDot(state.expiry) + ' 까지') : '유효기간 미정';
+    fitSize(ctx, expTxt, 286, 26, '800');
+    ctx.fillText(expTxt, 382, 902);
+
+    /* 한마디 메모 */
+    var boxY;
+    if(memo){
+      rr(ctx, 48, 924, 624, 52, 16); ctx.fillStyle = th.memoBg; ctx.fill();
+      ctx.fillStyle = th.memoText;
+      fitSize(ctx, memo, 576, 25, '700');
+      ctx.fillText(memo, 68, 958);
+      boxY = 988;
+    } else {
+      boxY = 944;
+    }
+
+    /* 바코드 박스 */
+    rr(ctx, 48, boxY, 624, 126, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    if(!/^\d{12,16}$/.test(digits)){
+      ctx.fillStyle = '#b3aaa2'; ctx.textAlign = 'center';
+      ctx.font = '700 24px ' + FONT;
+      ctx.fillText(digits ? '바코드 번호는 12~16자리 숫자로 맞춰 주세요' : '바코드 번호를 입력해 주세요', W / 2, boxY + 74);
+      ctx.textAlign = 'left';
+    } else {
+      var mods = barcodeModules(digits);
+      var total = 0, mi;
+      for(mi = 0; mi < mods.length; mi++) total += mods[mi];
+      var quiet = 20, avail = 624 - quiet * 2, mw = avail / total;
+      var x = 48 + quiet;
+      var barTop = boxY + 15, barH = 68;
+      ctx.fillStyle = '#161616';
+      for(mi = 0; mi < mods.length; mi++){
+        var wpx = mods[mi] * mw;
+        if(mi % 2 === 0){
+          var x0 = Math.round(x), x1 = Math.round(x + wpx);
+          ctx.fillRect(x0, barTop, Math.max(1, x1 - x0), barH);
+        }
+        x += wpx;
+      }
+      ctx.fillStyle = '#161616'; ctx.textAlign = 'center';
+      ctx.font = '700 25px ' + MONO;
+      ctx.fillText(groupDigits(digits), W / 2, boxY + 114);
+      ctx.textAlign = 'left';
+    }
+
+    /* 하단 안내 */
+    ctx.textAlign = 'center'; ctx.fillStyle = th.sub; ctx.globalAlpha = 0.92;
+    fitSize(ctx, '※ 재미로 만든 가짜 기프티콘 · 실제 사용 불가 · 기프티콘 아틀리에', 680, 16, '600');
+    ctx.fillText('※ 재미로 만든 가짜 기프티콘 · 실제 사용 불가 · 기프티콘 아틀리에', W / 2, 1148);
+    ctx.globalAlpha = 1; ctx.textAlign = 'left';
+  }
+
+  /* ── 폼 읽기 / 검증 ── */
+  function digitsOf(v){ return String(v || '').replace(/\D/g, ''); }
+  function isBarcodeValid(){
+    var d = digitsOf($('mBarcode').value);
+    return d.length >= 12 && d.length <= 16;
+  }
+  function refreshBarcodeErr(){
+    var d = digitsOf($('mBarcode').value);
+    var err = $('mBarcodeErr');
+    if(d.length >= 12 && d.length <= 16){ err.textContent = ''; return true; }
+    err.textContent = d.length === 0 ? '바코드 번호를 12~16자리 숫자로 입력해 주세요.'
+      : '12~16자리 숫자로 입력해 주세요 (현재 ' + d.length + '자리)';
+    return false;
+  }
+  function readForm(){
+    state.brand = $('mBrand').value.trim();
+    state.title = $('mTitle').value.trim();
+    state.place = $('mPlace').value.trim();
+    state.expiry = $('mExpiry').value || '';
+    state.barcode = digitsOf($('mBarcode').value);
+    state.memo = $('mMemo').value.trim();
+  }
+
+  /* ── 미리보기 폼에 상태 반영 ── */
+  function applyStateToForm(){
+    $('mBrand').value = state.brand;
+    $('mTitle').value = state.title;
+    $('mPlace').value = state.place;
+    $('mExpiry').value = state.expiry;
+    $('mBarcode').value = state.barcode;
+    $('mMemo').value = state.memo;
+    $('mZoom').value = state.zoom;
+    $('mBadgeOn').checked = !!state.badgeOn;
+    $('mBadgeTypes').classList.toggle('off', !state.badgeOn);
+    var tc = document.querySelectorAll('#mThemes .tcard');
+    for(var i = 0; i < tc.length; i++) tc[i].classList.toggle('on', tc[i].getAttribute('data-theme') === state.theme);
+    var bc = document.querySelectorAll('#mBadgeTypes .chip');
+    for(var j = 0; j < bc.length; j++) bc[j].classList.toggle('on', bc[j].getAttribute('data-badge') === state.badgeText);
+    setSampleOn(state.photoKey || null);
+    $('mPhotoInfo').textContent = state.photoKey
+      ? ('샘플 · ' + (SAMPLES[state.photoKey] ? SAMPLES[state.photoKey].name : state.photoKey))
+      : (state.photoSrc ? '내 사진 사용 중' : '사진 없음 · 기본 패턴');
+    loadPhoto(state.photoSrc, true);
+    refreshBarcodeErr();
+  }
+
+  /* ── 가짜 기프티콘 보관함 (ga.fakeList.v1) ── */
+  function makeThumb(){
+    try{
+      var src = $('mCanvas');
+      var c = document.createElement('canvas'); c.width = 180; c.height = 290;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 180, 290);
+      x.drawImage(src, 0, 0, 180, 290);
+      return c.toDataURL('image/jpeg', 0.7);
+    }catch(e){ return ''; }
+  }
+  function renderSavedList(){
+    var box = $('mSavedList');
+    box.innerHTML = '';
+    $('mSavedCount').textContent = fakeList.length + '개';
+    if(!fakeList.length){
+      box.appendChild(el('div', 'empty', '아직 저장한 가짜 기프티콘이 없어요. 마음에 들면 💾 내 보관함에 저장을 눌러 보세요.'));
+      return;
+    }
+    fakeList.forEach(function(it){
+      var row = el('div', 'saved-item');
+      if(it.thumb){
+        var img = document.createElement('img'); img.className = 'saved-thumb'; img.alt = (it.title || '가짜 기프티콘') + ' 썸네일'; img.src = it.thumb;
+        row.appendChild(img);
+      }
+      var info = el('div', 'saved-info');
+      info.appendChild(el('div', 'saved-name', (it.brand ? it.brand + ' · ' : '') + (it.title || '이름 없는 기프티콘')));
+      var th = THEMES[it.theme] || THEMES.yellow;
+      info.appendChild(el('div', 'saved-meta', th.emoji + ' ' + th.short + ' · ' + fmtDot(it.expiry || '')));
+      row.appendChild(info);
+      var acts = el('div', 'saved-acts');
+      var bLoad = el('button', 'btn sm soft', '불러오기'); bLoad.type = 'button'; bLoad.setAttribute('data-act', 'load'); bLoad.setAttribute('data-id', it.id);
+      var bDel = el('button', 'btn sm ghost', '삭제'); bDel.type = 'button'; bDel.setAttribute('data-act', 'del'); bDel.setAttribute('data-id', it.id);
+      acts.appendChild(bLoad); acts.appendChild(bDel);
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+  function saveFake(){
+    readForm();
+    if(!refreshBarcodeErr()){ toast('바코드 번호를 12~16자리 숫자로 맞춰 주세요'); $('mBarcode').focus(); return; }
+    if(!state.brand && !state.title){ toast('브랜드나 상품명을 한 가지 이상 적어 주세요'); $('mBrand').focus(); return; }
+    var id = state.editingId || ('f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    var item = {
+      id: id, brand: state.brand, title: state.title, place: state.place, expiry: state.expiry,
+      barcode: state.barcode, memo: state.memo, theme: state.theme, badgeOn: !!state.badgeOn, badgeText: state.badgeText,
+      photo: state.photoKey ? ('sample:' + state.photoKey) : (state.photoSrc || ''),
+      zoom: state.zoom, ox: state.ox, oy: state.oy,
+      thumb: makeThumb(), createdAt: (new Date()).toISOString(), updatedAt: (new Date()).toISOString()
+    };
+    var prev = fakeList.slice();
+    var idx = -1;
+    for(var i = 0; i < fakeList.length; i++){ if(fakeList[i].id === id){ idx = i; break; } }
+    if(idx >= 0){ item.createdAt = fakeList[idx].createdAt || item.createdAt; fakeList[idx] = item; }
+    else fakeList.unshift(item);
+    if(!lsSetJson(K_FAKE, fakeList)){ fakeList = prev; return; }
+    state.editingId = id;
+    renderSavedList();
+    toast(idx >= 0 ? '💾 가짜 기프티콘을 수정해서 저장했어요' : '💾 내 보관함에 저장했어요 (' + fakeList.length + '개)');
+  }
+  function loadFake(id){
+    var it = null;
+    for(var i = 0; i < fakeList.length; i++){ if(fakeList[i].id === id){ it = fakeList[i]; break; } }
+    if(!it) return;
+    state = {
+      editingId: it.id,
+      brand: it.brand || '', title: it.title || '', place: it.place || '', expiry: it.expiry || '',
+      barcode: it.barcode || '', memo: it.memo || '',
+      theme: THEMES[it.theme] ? it.theme : 'yellow', badgeOn: it.badgeOn !== false, badgeText: it.badgeText || 'GIFT FOR YOU',
+      photoSrc: '', photoKey: null, photo: null,
+      zoom: it.zoom || 1, ox: it.ox || 0, oy: it.oy || 0
+    };
+    var ph = it.photo || '';
+    if(ph.indexOf('sample:') === 0 && SAMPLES[ph.slice(7)]){
+      state.photoKey = ph.slice(7); state.photoSrc = SAMPLES[state.photoKey].src;
+    } else if(ph){ state.photoSrc = ph; }
+    applyStateToForm();
+    draw();
+    toast('보관함에서 불러왔어요 · 내용을 고치고 다시 저장할 수 있어요');
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function deleteFake(id){
+    if(!window.confirm('이 가짜 기프티콘을 보관함에서 삭제할까요?')) return;
+    fakeList = fakeList.filter(function(x){ return x.id !== id; });
+    if(state.editingId === id) state.editingId = null;
+    lsSetJson(K_FAKE, fakeList);
+    renderSavedList();
+    toast('삭제했어요');
+  }
+
+  /* ── PNG 다운로드 ── */
+  function downloadPng(){
+    readForm();
+    if(!refreshBarcodeErr()){ toast('바코드 번호를 12~16자리 숫자로 맞춰 주세요'); $('mBarcode').focus(); return; }
+    draw();
+    var cv = $('mCanvas');
+    var safeBrand = (state.brand || 'gifticon').replace(/[^\w가-힣]+/g, '-');
+    var fname = 'gifticon-' + safeBrand + '-' + todayStr().replace(/-/g, '') + '.png';
+    function fire(url, revoke){
+      var a = document.createElement('a'); a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      if(revoke) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1200);
+      toast('📥 PNG 이미지로 내려받았어요');
+    }
+    try{
+      if(cv.toBlob){
+        cv.toBlob(function(blob){
+          if(blob){ fire(URL.createObjectURL(blob), true); }
+          else { fire(cv.toDataURL('image/png'), false); }
+        }, 'image/png');
+      } else { fire(cv.toDataURL('image/png'), false); }
+    }catch(e){ toast('이미지를 저장하지 못했어요'); }
+  }
+
+  function initMaker(){
+    /* 테마 카드 */
+    var tBox = $('mThemes');
+    THEME_ORDER.forEach(function(id){
+      var th = THEMES[id];
+      var b = el('button', 'tcard'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('data-theme', id);
+      b.setAttribute('aria-checked', id === state.theme ? 'true' : 'false');
+      var sw = el('span', 'tsw', th.emoji);
+      sw.style.background = 'linear-gradient(145deg,' + th.bg + ',' + th.bg2 + ')';
+      var txt = el('span'); txt.style.minWidth = '0';
+      txt.appendChild(el('span', 'tn', th.name));
+      txt.appendChild(el('br'));
+      txt.appendChild(el('span', 'td', th.bg + ' · ' + th.accent));
+      b.appendChild(sw); b.appendChild(txt);
+      b.addEventListener('click', function(){
+        state.theme = id; readForm();
+        var all = tBox.querySelectorAll('.tcard');
+        for(var k = 0; k < all.length; k++){ var on = all[k] === b; all[k].classList.toggle('on', on); all[k].setAttribute('aria-checked', on ? 'true' : 'false'); }
+        draw();
+      });
+      tBox.appendChild(b);
+    });
+
+    /* 샘플 이미지 */
+    var sBox = $('mSamples');
+    SAMPLE_ORDER.forEach(function(key){
+      var s = SAMPLES[key];
+      var b = el('button', 'sample'); b.type = 'button'; b.setAttribute('data-sample', key);
+      var img = document.createElement('img'); img.src = s.src; img.alt = s.alt;
+      b.appendChild(img); b.appendChild(el('span', '', s.name));
+      b.addEventListener('click', function(){
+        state.photoKey = key;
+        loadPhoto(s.src, false);
+        setSampleOn(key);
+        $('mPhotoInfo').textContent = '샘플 · ' + s.name;
+      });
+      sBox.appendChild(b);
+    });
+
+    /* 파일 선택 · 드래그&드롭 */
+    var fileEl = $('mFile'), drop = $('mDrop');
+    function handleFile(file){
+      if(!file) return;
+      if(!/^image\//.test(file.type) && !/\.(png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(file.name || '')){ toast('이미지 파일만 넣을 수 있어요'); return; }
+      resizeImageFile(file, 900, 0.85, function(err, dataUrl, cw, ch){
+        if(err){ toast('이 사진을 읽지 못했어요. 다른 이미지를 넣어 주세요'); return; }
+        state.photoKey = null;
+        loadPhoto(dataUrl, false);
+        setSampleOn(null);
+        $('mPhotoInfo').textContent = (file.name || '사진') + ' · ' + cw + '×' + ch + 'px';
+        toast('사진을 넣었어요');
+      });
+    }
+    $('mPickBtn').addEventListener('click', function(e){ e.stopPropagation(); fileEl.click(); });
+    drop.addEventListener('click', function(e){ if(e.target === $('mPickBtn')) return; fileEl.click(); });
+    drop.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileEl.click(); } });
+    fileEl.addEventListener('change', function(){ if(fileEl.files && fileEl.files[0]) handleFile(fileEl.files[0]); fileEl.value = ''; });
+    ['dragenter', 'dragover'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'dragend'].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation(); drop.classList.remove('over');
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if(f) handleFile(f);
+    });
+    window.addEventListener('dragover', function(e){ e.preventDefault(); });
+    window.addEventListener('drop', function(e){ e.preventDefault(); });
+
+    /* 입력 → 실시간 미리보기 */
+    ['mBrand', 'mTitle', 'mPlace', 'mExpiry', 'mBarcode', 'mMemo'].forEach(function(id){
+      $(id).addEventListener('input', function(){
+        readForm(); refreshBarcodeErr(); draw();
+      });
+      $(id).addEventListener('change', function(){ readForm(); refreshBarcodeErr(); draw(); });
+    });
+    $('mBarcode').addEventListener('input', function(){
+      var raw = $('mBarcode').value;
+      var only = raw.replace(/\D/g, '').slice(0, 16);
+      if(only !== raw){
+        var pos = $('mBarcode').selectionStart;
+        $('mBarcode').value = only;
+        try{ $('mBarcode').setSelectionRange(Math.min(pos, only.length), Math.min(pos, only.length)); }catch(e){}
+      }
+      readForm(); refreshBarcodeErr(); draw();
+    });
+    $('mRand').addEventListener('click', function(){
+      $('mBarcode').value = randBarcode();
+      readForm(); refreshBarcodeErr(); draw();
+      toast('🎲 랜덤 바코드 번호를 만들었어요');
+    });
+    $('mZoom').addEventListener('input', function(){
+      state.zoom = parseFloat($('mZoom').value) || 1; draw();
+    });
+    $('mBadgeOn').addEventListener('change', function(){
+      state.badgeOn = $('mBadgeOn').checked;
+      $('mBadgeTypes').classList.toggle('off', !state.badgeOn);
+      draw();
+    });
+    var badgeChips = document.querySelectorAll('#mBadgeTypes .chip');
+    for(var bi = 0; bi < badgeChips.length; bi++){
+      (function(ch){ ch.addEventListener('click', function(){
+        state.badgeText = ch.getAttribute('data-badge');
+        for(var k = 0; k < badgeChips.length; k++) badgeChips[k].classList.toggle('on', badgeChips[k] === ch);
+        draw();
+      }); })(badgeChips[bi]);
+    }
+
+    /* 미리보기 드래그로 사진 위치 옮기기 */
+    var wrap = $('mCanvasWrap'), drag = null;
+    wrap.addEventListener('pointerdown', function(e){
+      if(!state.photo) return;
+      drag = { x: e.clientX, y: e.clientY, ox: state.ox, oy: state.oy };
+      wrap.classList.add('dragging');
+      try{ wrap.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    });
+    wrap.addEventListener('pointermove', function(e){
+      if(!drag || !state.photo) return;
+      var rect = wrap.getBoundingClientRect();
+      var scale = 720 / (rect.width || 360);
+      var dx = (e.clientX - drag.x) * scale, dy = (e.clientY - drag.y) * scale;
+      var geo = photoGeo();
+      if(geo.maxOx > 0) state.ox = clamp(drag.ox + dx / geo.maxOx, -1, 1);
+      if(geo.maxOy > 0) state.oy = clamp(drag.oy + dy / geo.maxOy, -1, 1);
+      draw();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){
+      wrap.addEventListener(ev, function(){ drag = null; wrap.classList.remove('dragging'); });
+    });
+
+    /* 버튼 */
+    $('mDownload').addEventListener('click', downloadPng);
+    $('mSave').addEventListener('click', saveFake);
+    $('mReset').addEventListener('click', function(){
+      state = defState();
+      applyStateToForm();
+      draw();
+      toast('🆕 새 기프티콘으로 초기화했어요');
+    });
+
+    /* 보관함 이벤트 */
+    $('mSavedList').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-act]'); if(!b) return;
+      var id = b.getAttribute('data-id');
+      if(b.getAttribute('data-act') === 'load') loadFake(id);
+      else if(b.getAttribute('data-act') === 'del') deleteFake(id);
+    });
+
+    fakeList = lsGetJson(K_FAKE, []);
+    if(!Array.isArray(fakeList)) fakeList = [];
+    renderSavedList();
+    applyStateToForm();
+    draw();
+  }
+
+  /* =========================================================
+     탭 2 · 진짜 기프티콘 보관함 (운영자 전용)
+     ========================================================= */
+  var SEED_VAULT = [
+    { id:'seed-gs25', name:'Gs25 5천 신한', brand:'GS25', category:'편의점', expiry:'2027-01-10', status:'unused', memo:'', barcode:'', image:'', url:'https://app.notion.com/p/Gs25-5-41b7cfbccaf88062a83af174b5116127' },
+    { id:'seed-mega', name:'메가커피', brand:'메가커피', category:'카페', expiry:'2027-03-09', status:'unused', memo:'', barcode:'', image:'', url:'https://app.notion.com/p/32d7cfbccaf88014a84ccf07f6e68707' },
+    { id:'seed-sbux', name:'스타벅스 2만원권(루노바)', brand:'스타벅스', category:'카페', expiry:'2027-03-19', status:'unused', memo:'', barcode:'', image:'', url:'https://app.notion.com/p/2-3277cfbccaf88009946eedf528e23bd9' },
+    { id:'seed-edi', name:'이디야 3200 할인 패스오더', brand:'이디야', category:'카페', expiry:'2027-05-05', status:'unused', memo:'', barcode:'', image:'', url:'https://app.notion.com/p/3200-3be7cfbccaf8808ca761ce8fbf3129f1' },
+    { id:'seed-daiso', name:'다이소 3만원 쿠폰', brand:'다이소', category:'생활', expiry:'2027-08-07', status:'unused', memo:'', barcode:'', image:'', url:'https://app.notion.com/p/3-3d47cfbccaf88016badce355522c07ca' },
+    { id:'seed-baemin', name:'배민쿠폰', brand:'배달의민족', category:'배달', expiry:'2026-11-12', status:'used', memo:'', barcode:'', image:'', url:'', usedAt:'2026-11-12' },
+    { id:'seed-bbq', name:'모니모 비비큐 황올 세트', brand:'BBQ', category:'외식', expiry:'2026-10-11', status:'used', memo:'', barcode:'', image:'', url:'', usedAt:'2026-10-11' }
+  ];
+  function catEmoji(c){
+    switch(c){
+      case '편의점': return '🏪';
+      case '카페': return '☕';
+      case '생활': return '🛍️';
+      case '외식': return '🍔';
+      case '배달': return '🛵';
+      default: return '🎟️';
+    }
+  }
+  var vault = null;
+  var vaultFilter = 'all', vaultQuery = '';
+  var vaImageData = '';
+
+  function loadVault(){
+    if(vault) return vault;
+    var saved = lsGetJson(K_VAULT, null);
+    if(Array.isArray(saved)){ vault = saved; }
+    else {
+      vault = SEED_VAULT.map(function(x){ var o = {}; for(var k in x) o[k] = x[k]; return o; });
+      lsSetJson(K_VAULT, vault);
+    }
+    return vault;
+  }
+  function saveVault(){ lsSetJson(K_VAULT, vault); }
+  function ddayInfo(it){
+    if(it.status === 'used') return { text:'사용완료', cls:'d-used' };
+    var d = dayDiff(it.expiry);
+    if(d === null) return { text:'날짜 없음', cls:'' };
+    if(d < 0) return { text:'만료 D+' + (-d), cls:'d-red' };
+    if(d === 0) return { text:'D-day', cls:'d-red' };
+    if(d <= 3) return { text:'D-' + d, cls:'d-red' };
+    if(d <= 14) return { text:'D-' + d, cls:'d-orange' };
+    return { text:'D-' + d, cls:'' };
+  }
+  function buildVaultCard(it){
+    var card = el('article', 'vcard');
+    card.setAttribute('data-id', it.id);
+    card.setAttribute('data-status', it.status === 'used' ? 'used' : 'unused');
+    var th = el('div', 'vthumb');
+    if(it.image){
+      var img = document.createElement('img'); img.src = it.image; img.alt = it.name + ' 이미지';
+      th.appendChild(img);
+    } else {
+      th.appendChild(el('span', 'vemo', catEmoji(it.category)));
+    }
+    th.appendChild(el('span', 'vribbon', it.category || '기타'));
+    card.appendChild(th);
+
+    var body = el('div', 'vbody');
+    var top = el('div', 'vtop');
+    var brandTxt = [it.brand, it.category].filter(Boolean).join(' · ') || '기프티콘';
+    top.appendChild(el('span', 'vbrand', brandTxt));
+    var dd = ddayInfo(it);
+    top.appendChild(el('span', 'dbadge' + (dd.cls ? ' ' + dd.cls : ''), dd.text));
+    body.appendChild(top);
+
+    body.appendChild(el('h3', 'vname', it.name || '이름 없음'));
+
+    var meta = el('div', 'vmeta');
+    meta.appendChild(document.createTextNode('만료 '));
+    meta.appendChild(el('b', '', it.expiry || '—'));
+    if(it.status === 'used' && it.usedAt){
+      meta.appendChild(document.createTextNode(' · 사용 '));
+      meta.appendChild(el('b', '', it.usedAt));
+    }
+    body.appendChild(meta);
+
+    var extra = [it.memo, it.barcode].filter(Boolean).join(' · ');
+    if(extra) body.appendChild(el('div', 'vmeta memo', '📝 ' + extra));
+
+    var acts = el('div', 'vacts');
+    if(it.status === 'used'){
+      var bUndo = el('button', 'btn sm ghost', '↩️ 사용 전'); bUndo.type = 'button'; bUndo.setAttribute('data-act', 'toggle');
+      acts.appendChild(bUndo);
+    } else {
+      var bDone = el('button', 'btn sm ok', '✅ 사용완료'); bDone.type = 'button'; bDone.setAttribute('data-act', 'toggle');
+      acts.appendChild(bDone);
+    }
+    var bDel = el('button', 'btn sm ghost', '🗑 삭제'); bDel.type = 'button'; bDel.setAttribute('data-act', 'del');
+    acts.appendChild(bDel);
+    if(it.url){
+      var a = el('a', 'btn sm ghost', '📝 노션'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      acts.appendChild(a);
+    }
+    body.appendChild(acts);
+    card.appendChild(body);
+    return card;
+  }
+  function renderVault(){
+    if(!isOwner()) return;
+    loadVault();
+    var items = vault.slice();
+    var unused = 0, soon = 0, used = 0, nearest = null;
+    items.forEach(function(it){
+      if(it.status === 'used'){ used++; return; }
+      unused++;
+      var d = dayDiff(it.expiry);
+      if(d !== null && d >= 0 && d <= 30) soon++;
+      if(d !== null && d >= 0 && (!nearest || d < nearest.d)) nearest = { it: it, d: d };
+    });
+    if($('statUnused')) $('statUnused').textContent = String(unused);
+    if($('statSoon')) $('statSoon').textContent = String(soon);
+    if($('statUsed')) $('statUsed').textContent = String(used);
+    if($('topUnused')) $('topUnused').textContent = String(unused);
+    if($('topUsed')) $('topUsed').textContent = String(used);
+
+    var q = vaultQuery.trim().toLowerCase();
+    var list = items.filter(function(it){
+      if(vaultFilter === 'unused' && it.status === 'used') return false;
+      if(vaultFilter === 'used' && it.status !== 'used') return false;
+      if(vaultFilter === 'soon'){
+        if(it.status === 'used') return false;
+        var d = dayDiff(it.expiry);
+        if(d === null || d < 0 || d > 30) return false;
+      }
+      if(q){
+        var hay = [it.name, it.brand, it.category, it.memo, it.barcode].join(' ').toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function(a, b){
+      if(a.status !== b.status) return a.status === 'used' ? 1 : -1;
+      var da = a.expiry || '', db = b.expiry || '';
+      if(da === db) return 0;
+      return a.status === 'used' ? (da < db ? 1 : -1) : (da < db ? -1 : 1);
+    });
+    var grid = $('vaultGrid');
+    grid.innerHTML = '';
+    list.forEach(function(it){ grid.appendChild(buildVaultCard(it)); });
+    $('vaultEmpty').hidden = list.length > 0;
+  }
+
+  /* 기프티콘 추가 모달 */
+  function openAddModal(){
+    $('vaName').value = ''; $('vaBrand').value = ''; $('vaCategory').value = '카페';
+    $('vaExpiry').value = addDaysStr(30); $('vaMemo').value = '';
+    $('vaImage').value = ''; $('vaErr').textContent = '';
+    vaImageData = ''; $('vaImgPrev').hidden = true; $('vaImgThumb').removeAttribute('src');
+    $('vaultAddModal').classList.add('open');
+    setTimeout(function(){ try{ $('vaName').focus(); }catch(e){} }, 30);
+  }
+  function closeAddModal(){ $('vaultAddModal').classList.remove('open'); }
+  function submitAdd(){
+    var name = $('vaName').value.trim();
+    var expiry = $('vaExpiry').value;
+    if(!name){ $('vaErr').textContent = '이름을 적어 주세요.'; $('vaName').focus(); return; }
+    if(!parseDate(expiry)){ $('vaErr').textContent = '만료일을 골라 주세요.'; $('vaExpiry').focus(); return; }
+    loadVault();
+    var item = {
+      id: 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name, brand: $('vaBrand').value.trim(), category: $('vaCategory').value || '기타',
+      expiry: expiry, status: 'unused', memo: $('vaMemo').value.trim(), barcode: '',
+      image: vaImageData || '', url: '', createdAt: todayStr()
+    };
+    vault.unshift(item);
+    if(!lsSetJson(K_VAULT, vault)){ vault.shift(); return; }
+    closeAddModal();
+    vaultFilter = 'all'; vaultQuery = ''; $('vaultSearch').value = '';
+    var chips = document.querySelectorAll('#vaultFilters .chip');
+    for(var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-filter') === 'all');
+    renderVault();
+    toast('🎟️ "' + name + '" 을(를) 보관함에 추가했어요');
+  }
+
+  function initVault(){
+    $('vaultFilters').addEventListener('click', function(e){
+      var b = e.target.closest('.chip[data-filter]'); if(!b) return;
+      vaultFilter = b.getAttribute('data-filter');
+      var chips = $('vaultFilters').querySelectorAll('.chip');
+      for(var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === b);
+      renderVault();
+    });
+    $('vaultSearch').addEventListener('input', function(){ vaultQuery = $('vaultSearch').value || ''; renderVault(); });
+    $('vaultAddBtn').addEventListener('click', openAddModal);
+    $('vaultAddModal').addEventListener('click', function(e){ if(e.target === $('vaultAddModal')) closeAddModal(); });
+    var closers = $('vaultAddModal').querySelectorAll('[data-close]');
+    for(var i = 0; i < closers.length; i++) closers[i].addEventListener('click', closeAddModal);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('vaultAddModal').classList.contains('open')) closeAddModal(); });
+    $('vaImage').addEventListener('change', function(){
+      var f = $('vaImage').files && $('vaImage').files[0]; if(!f) return;
+      if(!/^image\//.test(f.type) && !/\.(png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(f.name || '')){ $('vaErr').textContent = '이미지 파일만 첨부할 수 있어요.'; return; }
+      resizeImageFile(f, 640, 0.82, function(err, dataUrl){
+        if(err){ $('vaErr').textContent = '이미지를 읽지 못했어요.'; return; }
+        vaImageData = dataUrl; $('vaErr').textContent = '';
+        $('vaImgThumb').src = dataUrl; $('vaImgPrev').hidden = false;
+      });
+    });
+    $('vaImgClear').addEventListener('click', function(){
+      vaImageData = ''; $('vaImage').value = ''; $('vaImgPrev').hidden = true; $('vaImgThumb').removeAttribute('src');
+    });
+    $('vaSubmit').addEventListener('click', submitAdd);
+
+    $('vaultGrid').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-act]'); if(!b) return;
+      var card = b.closest('.vcard'); var id = card && card.getAttribute('data-id'); if(!id) return;
+      loadVault();
+      var it = null; for(var k = 0; k < vault.length; k++){ if(vault[k].id === id){ it = vault[k]; break; } }
+      if(!it) return;
+      var act = b.getAttribute('data-act');
+      if(act === 'toggle'){
+        if(it.status === 'used'){ it.status = 'unused'; delete it.usedAt; toast('↩️ ' + it.name + ' · 사용 전으로 되돌렸어요'); }
+        else { it.status = 'used'; it.usedAt = todayStr(); toast('✅ ' + it.name + ' · 사용완료로 옮겼어요'); }
+        saveVault(); renderVault();
+      } else if(act === 'del'){
+        if(!window.confirm('"' + it.name + '" 기프티콘을 보관함에서 삭제할까요?')) return;
+        vault = vault.filter(function(x){ return x.id !== id; });
+        saveVault(); renderVault();
+        toast('🗑 삭제했어요');
+      }
+    });
+  }
+
+  /* =========================================================
+     탭 3 · 이메일 만료 알림 (운영자 전용)
+     ========================================================= */
+  var EMAIL_DEFAULT = { to:'whdhrdus07@gmail.com', days:[14,7,3,1,0] };
+  var emailCfg = null;
+  var emPreview = { subject:'', body:'', to:'' };
+
+  function loadEmailCfg(){
+    if(emailCfg) return emailCfg;
+    var s = lsGetJson(K_EMAIL, null);
+    if(s && typeof s === 'object'){
+      emailCfg = { to: (typeof s.to === 'string' && s.to.trim()) ? s.to.trim() : EMAIL_DEFAULT.to,
+        days: Array.isArray(s.days) ? s.days.filter(function(n){ return [14,7,3,1,0].indexOf(+n) >= 0; }).map(Number) : EMAIL_DEFAULT.days.slice() };
+    } else emailCfg = { to: EMAIL_DEFAULT.to, days: EMAIL_DEFAULT.days.slice() };
+    return emailCfg;
+  }
+  function readEmailUI(){
+    var days = [];
+    var boxes = $('emChecks').querySelectorAll('input[type=checkbox]');
+    for(var i = 0; i < boxes.length; i++){ if(boxes[i].checked) days.push(+boxes[i].value); }
+    return { to: ($('emTo').value || '').trim(), days: days };
+  }
+  function dayLabel(d){ return d === 0 ? 'D-day' : ('D-' + d); }
+
+  function updateEmailPreview(){
+    if(!isOwner()) return;
+    var cfg = readEmailUI();
+    var to = cfg.to || '(받는 사람 없음)';
+    var days = cfg.days.slice().sort(function(a, b){ return b - a; });
+    var maxDay = days.length ? days[0] : -1;
+
+    loadVault();
+    var pending = vault.filter(function(it){ return it.status !== 'used'; }).map(function(it){
+      var d = dayDiff(it.expiry);
+      return { it: it, d: d };
+    }).filter(function(x){ return x.d !== null && x.d >= 0; });
+    pending.sort(function(a, b){ return a.d - b.d; });
+
+    var matched = maxDay >= 0 ? pending.filter(function(x){ return x.d <= maxDay; }) : [];
+    var isExample = false;
+    var targets = matched;
+    if(!matched.length && pending.length){ targets = [pending[0]]; isExample = true; }
+
+    var nearest = pending.length ? pending[0] : null;
+    var nearestTxt = nearest ? (nearest.it.name + ' (' + ddayText(nearest.d) + ', ' + (nearest.it.expiry || '—') + ')') : '없음';
+    var daysTxt = days.length ? days.map(dayLabel).join(' · ') : '기준일 없음';
+
+    if(targets.length){
+      var first = targets[0];
+      var subj;
+      if(targets.length === 1) subj = '[기프티콘 만료 알림] ' + ddayText(first.d) + ' · ' + first.it.name;
+      else subj = '[기프티콘 만료 알림] 만료 임박 ' + targets.length + '건 · ' + first.it.name + ' 외 ' + (targets.length - 1) + '건';
+
+      var lines = [];
+      lines.push('안녕하세요, 경환 님! 🎟️');
+      lines.push('');
+      lines.push('기프티콘 만료가 다가와서 알려드려요.');
+      lines.push('잊기 전에 편하게 사용해 주세요.');
+      lines.push('');
+      targets.forEach(function(x, idx){
+        lines.push((idx + 1) + '. ' + x.it.name);
+        lines.push('   · 만료일: ' + fmtDate(x.it.expiry) + ' · ' + ddayText(x.d));
+        if(x.it.category) lines.push('   · 분류: ' + x.it.category);
+        if(x.it.url) lines.push('   · 노션에서 보기: ' + x.it.url);
+        lines.push('');
+      });
+      lines.push('— 기프티콘 아틀리에 · 매일 오전 10시 자동 점검');
+      var body = lines.join('\n');
+
+      emPreview = { subject: subj, body: body, to: cfg.to };
+      $('emPvTo').textContent = to;
+      $('emPvSubject').textContent = subj;
+      $('emPvBody').textContent = body;
+      $('emPvNote').textContent = isExample
+        ? '※ 지금은 설정한 기준에 해당하는 쿠폰이 없어, 가장 임박한 항목으로 예시를 보여 줘요. 실제 발송은 기준에 맞는 쿠폰이 있을 때만 나가요.'
+        : '※ 위 내용으로 매일 10:00 루틴이 Gmail 알림 메일을 보내요.';
+      $('emSummary').innerHTML = '';
+      $('emSummary').appendChild(document.createTextNode('알림 시점: '));
+      var b1 = el('b', '', daysTxt); $('emSummary').appendChild(b1);
+      $('emSummary').appendChild(document.createTextNode(' · 남은 일수가 ' + (maxDay >= 0 ? 'D-' + maxDay + ' 이내' : '기준 없음') + '로 들어오면 알려요.'));
+      $('emSummary').appendChild(document.createElement('br'));
+      if(isExample){
+        $('emSummary').appendChild(document.createTextNode('지금은 기준에 해당하는 쿠폰이 없어서, 가장 임박한 '));
+        var b2 = el('b', '', first.it.name); $('emSummary').appendChild(b2);
+        $('emSummary').appendChild(document.createTextNode(' (' + ddayText(first.d) + ', ' + (first.it.expiry || '—') + ') 으로 예시를 보여 줘요.'));
+      } else {
+        $('emSummary').appendChild(document.createTextNode('지금 기준에 해당하는 쿠폰: '));
+        var b3 = el('b', '', targets.length + '건'); $('emSummary').appendChild(b3);
+        $('emSummary').appendChild(document.createTextNode(' — ' + targets.map(function(x){ return x.it.name; }).join(', ')));
+      }
+      $('emSummary').appendChild(document.createElement('br'));
+      $('emSummary').appendChild(document.createTextNode('사용 전 ' + vault.filter(function(it){ return it.status !== 'used'; }).length + '건 · 가장 임박: ' + nearestTxt));
+    } else {
+      emPreview = { subject: '', body: '', to: cfg.to };
+      $('emPvTo').textContent = to;
+      $('emPvSubject').textContent = '[기프티콘 만료 알림] 알림 대상 없음';
+      $('emPvBody').textContent = '지금은 사용 전인 기프티콘이 없어서 보낼 만료 알림 메일이 없어요.';
+      $('emPvNote').textContent = '※ 사용 전 기프티콘이 생기면 가장 임박한 항목으로 미리보기가 바뀌어요.';
+      $('emSummary').textContent = '알림 시점: ' + daysTxt + ' · 사용 전 기프티콘이 없어요.';
+    }
+    var mailTo = String(cfg.to || EMAIL_DEFAULT.to).replace(/[^\w.@+\-]/g, '');
+    var href = '#';
+    if(emPreview.subject && emPreview.body){
+      href = 'mailto:' + mailTo + '?subject=' + encodeURIComponent(emPreview.subject) + '&body=' + encodeURIComponent(emPreview.body);
+    }
+    $('emMailto').setAttribute('href', href);
+    var copyBtn = $('emCopy');
+    if(copyBtn) copyBtn.disabled = !emPreview.body;
+  }
+
+  function renderEmail(){
+    if(!isOwner()) return;
+    var cfg = loadEmailCfg();
+    $('emTo').value = cfg.to;
+    var boxes = $('emChecks').querySelectorAll('input[type=checkbox]');
+    for(var i = 0; i < boxes.length; i++) boxes[i].checked = cfg.days.indexOf(+boxes[i].value) >= 0;
+    $('emSaved').textContent = '';
+    updateEmailPreview();
+  }
+  function initEmail(){
+    $('emTo').addEventListener('input', function(){ $('emSaved').textContent = '저장 전이에요'; updateEmailPreview(); });
+    $('emChecks').addEventListener('change', function(){ $('emSaved').textContent = '저장 전이에요'; updateEmailPreview(); });
+    $('emSave').addEventListener('click', function(){
+      var cfg = readEmailUI();
+      if(!cfg.to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cfg.to)){ toast('수신 이메일 주소를 확인해 주세요'); $('emTo').focus(); return; }
+      if(!cfg.days.length){ toast('알림 기준일을 한 가지 이상 골라 주세요'); return; }
+      emailCfg = cfg;
+      if(!lsSetJson(K_EMAIL, cfg)) return;
+      $('emSaved').textContent = '저장됨 · ' + (new Date()).toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' });
+      toast('💾 알림 설정을 저장했어요');
+    });
+    $('emCopy').addEventListener('click', function(){
+      if(!emPreview.body) return;
+      copyText(emPreview.body).then(function(ok){
+        toast(ok ? '📋 메일 본문을 복사했어요' : '복사가 막혀 있어요. 본문을 길게 눌러 직접 복사해 주세요');
+      });
+    });
+  }
+
+  /* =========================================================
+     운영자 모드 전환 · 탭
+     ========================================================= */
+  function clearOwnerView(){
+    if($('vaultGrid')) $('vaultGrid').innerHTML = '';
+    if($('vaultEmpty')) $('vaultEmpty').hidden = true;
+    ['statUnused','statSoon','statUsed','topUnused','topUsed'].forEach(function(id){ var e = $(id); if(e) e.textContent = '—'; });
+    if($('emPvTo')) $('emPvTo').textContent = '—';
+    if($('emPvSubject')) $('emPvSubject').textContent = '—';
+    if($('emPvBody')) $('emPvBody').textContent = '';
+    if($('emPvNote')) $('emPvNote').textContent = '';
+    if($('emSummary')) $('emSummary').textContent = '';
+    if($('emMailto')) $('emMailto').setAttribute('href', '#');
+    if($('emSaved')) $('emSaved').textContent = '';
+    emPreview = { subject:'', body:'', to:'' };
+  }
+  var lastOwner = null;
+  function syncOwnerState(force){
+    var on = isOwner();
+    if(!force && on === lastOwner) return;
+    lastOwner = on;
+    if(on){ renderVault(); renderEmail(); }
+    else clearOwnerView();
+  }
+
+  var TABS = ['maker', 'vault', 'email'];
+  function showTab(name){
+    for(var i = 0; i < TABS.length; i++){
+      var n = TABS[i];
+      var t = $('tab-' + n), p = $('panel-' + n);
+      var on = n === name;
+      if(t){ t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      if(p) p.hidden = !on;
+    }
+    if(name === 'vault' && isOwner()) renderVault();
+    if(name === 'email' && isOwner()) updateEmailPreview();
+  }
+  function initTabs(){
+    var tabs = document.querySelectorAll('.tab[data-tab]');
+    for(var i = 0; i < tabs.length; i++){
+      (function(t){ t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab')); }); })(tabs[i]);
+    }
+  }
+
+  /* ── JSON 파일 백업·불러오기 (🔄 동기화 모달 버튼에서 호출) ──
+     운영자 OFF 에서는 진짜 보관함(ga.vault.v1)·알림 설정(ga.email.v1)을 백업·복원하지 않아요.
+     가짜 기프티콘(ga.fakeList.v1) 등 공개 데이터만 오가고, 운영자 모드에서만 전체가 포함돼요. */
+  var PRIVATE_KEYS = [K_VAULT, K_EMAIL];
+  function isPrivateKey(k){ return PRIVATE_KEYS.indexOf(k) >= 0; }
+  window.gaExportJson = function(){
+    var owner = ownerOn();
+    var keys = {};
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(!k || k.indexOf('ga.') !== 0) continue;
+        if(!owner && isPrivateKey(k)) continue;
+        keys[k] = localStorage.getItem(k);
+      }
+    }catch(e){}
+    var out = { app:'gifticon-atelier', exportedAt: (new Date()).toISOString(), scope: owner ? 'owner' : 'visitor', keys: keys };
+    try{
+      var blob = new Blob([JSON.stringify(out, null, 2)], { type:'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'gifticon-atelier-backup-' + todayStr().replace(/-/g, '') + '.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 700);
+      toast('JSON 백업 파일을 내려받았어요');
+    }catch(e){ toast('백업 파일을 만들지 못했어요'); }
+  };
+  window.gaImportJson = function(){
+    var inp = $('gaImportFile');
+    if(!inp){
+      inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.id = 'gaImportFile'; inp.style.display = 'none';
+      document.body.appendChild(inp);
+      inp.addEventListener('change', function(ev){
+        var f = ev.target.files && ev.target.files[0]; if(!f) return;
+        var fr = new FileReader();
+        fr.onload = function(){
+          try{
+            var obj = JSON.parse(fr.result);
+            var keys = obj.keys || (obj.data && obj.data.keys) || obj;
+            var n = 0, owner = ownerOn();
+            Object.keys(keys).forEach(function(k){
+              if(k.indexOf('ga.') !== 0 || typeof keys[k] !== 'string') return;
+              if(!owner && isPrivateKey(k)) return;      /* 운영자 OFF: 진짜 보관함·알림 설정은 건너뜀 */
+              localStorage.setItem(k, keys[k]); n++;
+            });
+            toast(n ? '기프티콘 아틀리에 데이터 ' + n + '개 항목을 불러왔어요' : '불러올 ga.* 항목이 없어요');
+            if(n) setTimeout(function(){ location.reload(); }, 700);
+          }catch(err){ toast('JSON 파일을 읽지 못했어요'); }
+        };
+        fr.readAsText(f);
+      });
+    }
+    inp.value = ''; inp.click();
+  };
+
+  /* ── 시작 ── */
+  function boot(){
+    var tl = $('todayLabel');
+    if(tl) tl.textContent = fmtDot(todayStr());
+    initTabs();
+    initMaker();
+    initVault();
+    initEmail();
+    showTab('maker');
+    syncOwnerState(true);
+    window.addEventListener('hwaniowner', function(){ syncOwnerState(false); });
+    if(window.MutationObserver){
+      try{
+        new MutationObserver(function(){ syncOwnerState(false); })
+          .observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
+      }catch(e){}
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 0); });
+  else setTimeout(boot, 0);
+})();
+
+</script>
+<!-- ATELIER_SYNC_WIDGET -->
+<style>
+#atelierSyncBtn{position:fixed;right:16px;bottom:16px;z-index:9990;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(19,24,33,.92);color:#eef2f7;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);font-family:inherit}
+#atelierSyncBtn:hover{transform:translateY(-1px);border-color:#ff9d2e}
+#atelierSyncModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.58);padding:16px}
+#atelierSyncModal.open{display:flex}
+.as-card{width:100%;max-width:380px;background:#151a23;color:#eef2f7;border:1px solid #2b3547;border-radius:16px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:inherit}
+.as-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.as-title{font-size:15px;font-weight:800}
+.as-close{background:none;border:none;color:#93a1b5;font-size:18px;cursor:pointer;padding:4px 8px}
+.as-desc{font-size:12.5px;color:#9aa7ba;line-height:1.5;margin:0 0 12px}
+.as-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.as-input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#eef2f7;font-size:13px;outline:none}
+.as-input:focus{border-color:#ff9d2e}
+.as-btn{width:100%;padding:10px 12px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+.as-btn.up{background:#ff9d2e;color:#111}
+.as-btn.down{background:#232c3b;color:#eef2f7;border:1px solid #334157}
+.as-status{margin-top:10px;font-size:12px;color:#9aa7ba;min-height:18px;line-height:1.45}
+</style>
+<button id="atelierSyncBtn" type="button" title="구글 시트 1클릭 동기화">🔄 동기화</button>
+<div id="atelierSyncModal" role="dialog" aria-modal="true" aria-label="아틀리에 동기화">
+  <div class="as-card">
+    <div class="as-head">
+      <div class="as-title">🔄 아틀리에 공용 동기화</div>
+      <button class="as-close" id="asClose" type="button">✕</button>
+    </div>
+<!-- ATELIER_GUEST_SYNC -->
+<style>
+.as-gs{margin:0 0 4px}
+.as-gs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.as-gs-h b{font-size:13.5px;font-weight:800;color:#eef2f7}
+.as-gs-help{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid #3b4a63;background:#1c2534;color:#cfe0ff;font-size:12px;font-weight:800;cursor:help;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+.as-gs-help:hover,.as-gs-help.on,.as-gs-help[aria-expanded="true"]{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.as-gs-tip{font-size:11.5px;line-height:1.6;color:#cfe0ff;background:#1a2740;border:1px solid #39518a;border-radius:10px;padding:9px 11px;margin:0 0 9px}
+.as-gs-tip[hidden]{display:none}
+.as-gs-desc{font-size:12px;color:#9aa7ba;line-height:1.5;margin:0 0 9px}
+.as-gs-row{display:flex;gap:6px;align-items:center}
+.as-gs-code{flex:1;min-width:0;width:auto;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#eef2f7;font-size:13px;outline:none;letter-spacing:.6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;box-sizing:border-box}
+.as-gs-code:focus{border-color:#2f6fed}
+.as-gs-code::placeholder{color:#5b6880}
+.as-gs-copy{flex:0 0 auto;width:auto;margin:0;padding:9px 10px;border-radius:10px;border:1px solid #39518a;background:#1c2534;color:#cfe0ff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.as-gs .as-btn{margin-top:6px}
+.as-gs-status{margin-top:8px;font-size:12px;color:#9aa7ba;min-height:18px;line-height:1.45}
+.as-gs-note{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#77839a;letter-spacing:-.1px}
+.as-op-h{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2b3547;font-size:13px;font-weight:800;color:#eef2f7}
+</style>
+<section class="as-gs" aria-label="방문자 클라우드 동기화">
+  <div class="as-gs-h">
+    <b>☁️ 내 기프티콘 아틀리에 가짜 기프티콘·설정 클라우드 동기화</b>
+    <button type="button" class="as-gs-help" id="asGuestHelpBtn" aria-label="내 동기화 코드 설명 보기" aria-expanded="false" aria-controls="asGuestHelp">?</button>
+  </div>
+  <div class="as-gs-tip" id="asGuestHelp" role="tooltip" hidden>PC·모바일 어디서든 내 기프티콘 아틀리에 가짜 기프티콘·만들기 설정을 이어 쓸 수 있어요. 진짜 보관함과 알림 설정은 🔐 운영자 동기화로 옮겨요. '🆕 내 코드 발급 · 저장'을 누르면 비밀번호 수집 대신 나만의 랜덤 코드가 발급돼요. 코드를 복사해 두었다가 다른 기기에서 입력하면 그대로 불러올 수 있어요!</div>
+  <p class="as-gs-desc">비밀번호 없이 랜덤 코드로 기프티콘 아틀리에의 가짜 기프티콘·만들기 설정만 구글 클라우드에 저장하고, 다른 기기에서 그대로 불러와요.</p>
+  <div class="as-gs-row">
+    <input id="asGuestCode" class="as-gs-code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="HW-XXXX-XXXX-XXXX" aria-label="내 동기화 코드" />
+    <button id="asGuestCopy" class="as-gs-copy" type="button">📋 복사</button>
+  </div>
+  <button id="asGuestSave" class="as-btn up" type="button">🆕 내 코드 발급 · 저장</button>
+  <button id="asGuestLoad" class="as-btn down" type="button">📥 내 코드로 불러오기</button>
+  <div id="asGuestStatus" class="as-gs-status" role="status" aria-live="polite"></div>
+  <p class="as-gs-note">※ 이름·이메일 등 개인정보는 수집하지 않으며, 랜덤 코드로는 가짜 기프티콘 등 공개 설정만 저장됩니다. 진짜 보관함·알림 설정은 🔐 운영자 동기화에만 포함돼요.</p>
+</section>
+<div class="as-op-h">🔐 운영자 동기화</div>
+<!-- /ATELIER_GUEST_SYNC -->
+    <p class="as-desc">현재 사이트(<b>gifticon-atelier</b>)의 기프티콘 아틀리에 설정·진짜 보관함·알림 규칙을 구글 시트에 저장하거나, 다른 기기에서 저장한 내용을 불러옵니다.</p>
+    <p class="as-desc" id="asOwnerNote" style="color:#cfe0ff;background:#1a2740;border:1px solid #39518a;border-radius:10px;padding:8px 10px;margin:0 0 12px">🔐 운영자 시트 동기화 시 진짜 기프티콘·알림 설정까지 함께 저장되어 매일 오전 10시 알림 루틴과 연동됩니다.</p>
+    <div class="as-row">
+      <input id="asPin" class="as-input" type="password" inputmode="numeric" placeholder="동기화 PIN 입력 (한 번만 입력)" />
+    </div>
+    <button id="asUpload" class="as-btn up" type="button">⬆️ 내 기기 → 클라우드 저장</button>
+    <button id="asDownload" class="as-btn down" type="button">⬇️ 클라우드 → 내 기기 불러오기</button>
+    <div id="asStatus" class="as-status"></div>
+<!-- ATELIER_MASTER_SYNC -->
+<style>
+.as-ms{border-top:1px solid #2b3547;margin-top:16px;padding-top:14px}
+.as-ms-h{font-size:13px;font-weight:800;color:#eef2f7;margin:0 0 6px}
+.as-ms-info{font-size:11.5px;color:#7f8da3;line-height:1.45;margin:0 0 9px;min-height:16px}
+.as-btn.master{background:#2f6fed;color:#fff}
+.as-btn.masterdown{background:#1c2534;color:#cfe0ff;border:1px solid #39518a}
+#atelierSyncModal .as-card{max-height:calc(100vh - 32px);overflow:auto}
+</style>
+<div class="as-ms">
+  <div class="as-ms-h">📦 패밀리 전체 마스터 동기화</div>
+  <p class="as-desc">free-hub·빌드잇·컷·AI·뷰티·폰트·일러스트·후기·카페·유튜브·아카이브·기프티콘 아틀리에의 기록과 설정을 <b>한 번에</b> 저장하거나 불러와요. 같은 도메인이라 저장 공간을 함께 써요. PIN·잠금 기록 같은 보안 키는 빼고 저장합니다.</p>
+  <div class="as-ms-info" id="asMasterInfo"></div>
+  <button id="asMasterUp" class="as-btn master" type="button">📦 패밀리 전체 저장 (마스터)</button>
+  <button id="asMasterDown" class="as-btn masterdown" type="button">📦 패밀리 전체 불러오기</button>
+  <div id="asMasterStatus" class="as-status"></div>
+</div>
+<!-- /ATELIER_MASTER_SYNC -->
+<style>
+.as-json{border-top:1px solid #2b3547;margin-top:16px;padding-top:14px}
+.as-json-h{font-size:13px;font-weight:800;color:#eef2f7;margin:0 0 6px}
+.as-json-h span{font-size:11px;font-weight:600;color:#7f8da3}
+.as-json-row{display:flex;gap:8px}
+.as-json-row .as-btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;padding:10px 8px;background:#232c3b;color:#eef2f7;border:1px solid #334157;white-space:nowrap}
+.as-json-row .as-btn:hover{border-color:#ff9d2e}
+</style>
+<div class="as-json">
+  <div class="as-json-h">📄 JSON 파일 백업 · 불러오기 <span>(로컬 보관)</span></div>
+  <p class="as-desc" style="margin-bottom:9px">인터넷 없이 이 기기에 JSON 파일로 저장해 두거나, 내보낸 파일을 다시 불러와 되돌려요.</p>
+  <div class="as-json-row">
+    <button class="as-btn" id="asJsonExport" type="button" title="적용 메모·체크를 JSON 파일로 백업">⤓ 파일로 백업</button>
+    <button class="as-btn" id="asJsonImport" type="button" title="JSON 백업 파일 불러오기">⤒ 파일 불러오기</button>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var SITE_KEY = "gifticon-atelier";
+  var PREFIXES = ["ga."];
+  var PIN_KEY = "atelier.syncPin";
+  var btn = document.getElementById("atelierSyncBtn");
+  var modal = document.getElementById("atelierSyncModal");
+  var closeBtn = document.getElementById("asClose");
+  var pinEl = document.getElementById("asPin");
+  var upBtn = document.getElementById("asUpload");
+  var downBtn = document.getElementById("asDownload");
+  var statusEl = document.getElementById("asStatus");
+
+  function setStatus(msg, isErr){
+    statusEl.textContent = msg;
+    statusEl.style.color = isErr ? "#ff7b7b" : "#8ee6a8";
+  }
+  function getPin(){
+    var v = (pinEl.value || "").trim();
+    if(v){ try{ localStorage.setItem(PIN_KEY, v); }catch(e){} }
+    return v;
+  }
+  function collectData(){
+    var out = {};
+    for(var i=0; i<localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      for(var j=0; j<PREFIXES.length; j++){
+        if(k.indexOf(PREFIXES[j]) === 0){
+          out[k] = localStorage.getItem(k);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  btn.addEventListener("click", function(){
+    try{ pinEl.value = localStorage.getItem(PIN_KEY) || ""; }catch(e){}
+    statusEl.textContent = "";
+    modal.classList.add("open");
+  });
+  closeBtn.addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+
+  upBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    var data = collectData();
+    setStatus("클라우드에 저장하는 중...", false);
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "set", pin: pin, site: SITE_KEY, payload: { keys: data } })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.error || "저장 실패");
+      setStatus("저장 완료! (" + (res.updatedAt || "방금") + ", 항목 " + Object.keys(data).length + "개)", false);
+    })
+    .catch(function(err){ setStatus("오류: " + err.message, true); });
+  });
+
+  downBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    setStatus("클라우드에서 불러오는 중...", false);
+    fetch(EXEC_URL + "?action=get&site=" + encodeURIComponent(SITE_KEY) + "&pin=" + encodeURIComponent(pin))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.error || "불러오기 실패");
+      if(!res.payload || !res.payload.keys){
+        setStatus("아직 클라우드에 저장된 기록이 없어요.", true);
+        return;
+      }
+      var keys = res.payload.keys;
+      Object.keys(keys).forEach(function(k){
+        localStorage.setItem(k, keys[k]);
+      });
+      setStatus("불러오기 완료! (" + (res.updatedAt || "") + ") 새로고침합니다...", false);
+      setTimeout(function(){ location.reload(); }, 600);
+    })
+    .catch(function(err){ setStatus("오류: " + err.message, true); });
+  });
+  /* ── GUEST_SYNC_START · 방문자용 클라우드 랜덤 코드 동기화 ──
+     운영자 PIN(🔐)과 완전히 분리된 방문자용 동기화예요.
+     - 비밀번호 대신 랜덤 코드(HW-XXXX-XXXX-XXXX)만으로 구글 시트에 저장/불러오기
+     - 보안 키(atelier.syncPin · hwani_owner_mode · ia.k.* · *_locked_until 등)는 저장·복원 모두 제외
+     - 성공해도 hwani_owner_mode(운영자 모드)는 절대 켜지 않아요 */
+  (function(){
+    var CODE_KEY = "hwani_guest_sync_code";
+    var ISSUE_AT_KEY = "hwani_guest_issue_at";
+    var SAVE_AT_KEY = "hwani_guest_save_at";
+    var CODE_RE = /^HW-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+    var GUEST_MAX_CHARS = 45000;
+    var SAVE_GAP_MS = 4000;        /* 연속 저장 사이 최소 간격 */
+    var ISSUE_GAP_MS = 10000;      /* 새 코드 발급 사이 최소 간격 */
+    var G_PREFIXES = ["fih.", "builditHub.", "cutatelier.", "cutAtelier.", "aiAtelier.", "ba.", "fa.", "ia.", "ra.", "ca.", "yt.", "aa.", "ga."];
+    var G_LABELS = [["fih.", "free-hub"], ["builditHub.", "buildit-hub"], ["cutatelier.", "cut-atelier"], ["cutAtelier.", "cut-atelier"],
+      ["aiAtelier.", "ai-atelier"], ["ba.", "beauty-atelier"], ["fa.", "font-atelier"], ["ia.", "illustration-atelier"], ["ra.", "review-atelier"], ["ca.", "cafe-atelier"], ["yt.", "youtube-atelier"], ["aa.", "archive-atelier"], ["ga.", "gifticon-atelier"]];
+    var G_SKIP_EXACT = ["atelier.syncPin", "atelier_sync_fail_count", "atelier_sync_locked_until", "hwani_owner_mode", "ga.vault.v1", "ga.email.v1"]; /* 진짜 보관함·알림 설정은 방문자 코드 동기화에 절대 넣지 않아요 */
+    var G_SKIP_PREFIX = ["hwani_", "ia.k.", "atelier_sync_"];
+    var G_SKIP_TAIL = [".pin", ".outbox", ".cache", ".queue", "locked_until"];
+
+    var codeEl = document.getElementById("asGuestCode");
+    var copyBtn = document.getElementById("asGuestCopy");
+    var saveBtn = document.getElementById("asGuestSave");
+    var loadBtn = document.getElementById("asGuestLoad");
+    var statusEl = document.getElementById("asGuestStatus");
+    var helpBtn = document.getElementById("asGuestHelpBtn");
+    var helpPanel = document.getElementById("asGuestHelp");
+    if(!codeEl || !saveBtn || !loadBtn) return;
+
+    var busy = false;
+
+    function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+    function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+    function gSet(msg, kind){
+      if(!statusEl) return;
+      statusEl.textContent = msg || "";
+      statusEl.style.color = (kind === "err") ? "#ff7b7b" : (kind === "ok" ? "#8ee6a8" : "#9aa7ba");
+    }
+    function errText(err){ return (err && err.message) ? err.message : String(err || "알 수 없는 오류"); }
+
+    /* ── 코드 정리/검증 ── */
+    function normCode(v){
+      var raw = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if(raw.length === 14 && raw.indexOf("HW") === 0) raw = raw.slice(2);
+      raw = raw.slice(0, 12);
+      if(!raw) return "";
+      var parts = [raw.slice(0, 4), raw.slice(4, 8), raw.slice(8, 12)];
+      var out = [];
+      for(var i = 0; i < parts.length; i++){ if(parts[i]) out.push(parts[i]); }
+      return "HW-" + out.join("-");
+    }
+    function refreshSaveLabel(){
+      var c = normCode(codeEl.value);
+      saveBtn.textContent = CODE_RE.test(c) ? "💾 내 코드로 저장" : "🆕 내 코드 발급 · 저장";
+    }
+
+    /* ── 방문자 개인화 키만 모으고, 운영자·보안 키는 절대 빼요 ── */
+    function gSkip(k){
+      if(!k) return true;
+      var i;
+      for(i = 0; i < G_SKIP_EXACT.length; i++){ if(k === G_SKIP_EXACT[i]) return true; }
+      for(i = 0; i < G_SKIP_PREFIX.length; i++){ if(k.indexOf(G_SKIP_PREFIX[i]) === 0) return true; }
+      for(i = 0; i < G_SKIP_TAIL.length; i++){
+        var t = G_SKIP_TAIL[i];
+        if(k.length > t.length && k.slice(-t.length) === t) return true;
+      }
+      return false;
+    }
+    function gAllowed(k){
+      for(var i = 0; i < G_PREFIXES.length; i++){ if(k.indexOf(G_PREFIXES[i]) === 0) return true; }
+      return false;
+    }
+    function gCollect(){
+      var out = {};
+      try{
+        for(var i = 0; i < localStorage.length; i++){
+          var k = localStorage.key(i);
+          if(!k || gSkip(k) || !gAllowed(k)) continue;
+          out[k] = localStorage.getItem(k);
+        }
+      }catch(e){}
+      return out;
+    }
+    function gSiteOf(k){
+      for(var i = 0; i < G_LABELS.length; i++){ if(k.indexOf(G_LABELS[i][0]) === 0) return G_LABELS[i][1]; }
+      return "기타";
+    }
+    function gSummary(keys){
+      var names = Object.keys(keys), by = {}, parts = [], seen = {};
+      for(var i = 0; i < names.length; i++){
+        var n = gSiteOf(names[i]);
+        by[n] = (by[n] || 0) + 1;
+      }
+      for(var j = 0; j < G_LABELS.length; j++){
+        var s = G_LABELS[j][1];
+        if(seen[s] || !by[s]) continue;
+        seen[s] = 1;
+        parts.push(s + " " + by[s]);
+      }
+      if(by["기타"]) parts.push("기타 " + by["기타"]);
+      return { count: names.length, text: parts.join(" · ") };
+    }
+    function gBigKeys(keys){
+      return Object.keys(keys)
+        .map(function(k){ return [k, String(keys[k] || "").length]; })
+        .sort(function(a, b){ return b[1] - a[1]; })
+        .slice(0, 3)
+        .map(function(x){ return x[0] + " (" + Math.max(1, Math.round(x[1] / 1024)) + "KB)"; })
+        .join(", ");
+    }
+
+    /* ── 복사 (클립보드 API → 안 되면 옛 방식) ── */
+    function legacyCopy(t){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try{ ta.setSelectionRange(0, t.length); }catch(e){}
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      }catch(e){ return false; }
+    }
+    function copyText(t){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return legacyCopy(t); });
+        }
+      }catch(e){}
+      return Promise.resolve(legacyCopy(t));
+    }
+
+    if(copyBtn) copyBtn.addEventListener("click", function(){
+      var v = normCode(codeEl.value) || lsGet(CODE_KEY);
+      if(!CODE_RE.test(v)){ gSet("복사할 코드가 없어요. 먼저 '🆕 내 코드 발급 · 저장'을 눌러 주세요.", "err"); codeEl.focus(); return; }
+      codeEl.value = v;
+      lsSet(CODE_KEY, v);
+      refreshSaveLabel();
+      copyText(v).then(function(ok){
+        if(ok){
+          gSet("코드를 복사했어요! 메모장·카톡 '나에게 보내기' 등에 붙여 두세요.", "ok");
+          var old = copyBtn.textContent;
+          copyBtn.textContent = "✅ 복사됨";
+          setTimeout(function(){ copyBtn.textContent = old; }, 1500);
+        }else{
+          gSet("복사가 막혀 있어요. 코드를 길게 눌러 직접 복사해 주세요.", "err");
+          try{ codeEl.focus(); codeEl.select(); }catch(e){}
+        }
+      });
+    });
+
+    /* ── 저장: 코드가 비어 있으면 새 코드 발급, 있으면 그 코드로 저장 ── */
+    saveBtn.addEventListener("click", function(){
+      if(busy) return;
+      var raw = (codeEl.value || "").trim();
+      var code = raw ? normCode(raw) : "";
+      if(raw && !CODE_RE.test(code)){
+        gSet("코드 형식이 올바르지 않아요. HW-XXXX-XXXX-XXXX 형태로 입력해 주세요.", "err");
+        codeEl.focus();
+        return;
+      }
+      var now = Date.now();
+      if(!code){
+        var lastIssue = parseInt(lsGet(ISSUE_AT_KEY) || "0", 10);
+        if(lastIssue && !isNaN(lastIssue) && now - lastIssue < ISSUE_GAP_MS){
+          gSet("새 코드는 " + Math.ceil((ISSUE_GAP_MS - (now - lastIssue)) / 1000) + "초 뒤에 다시 발급할 수 있어요. 이미 받은 코드가 있으면 입력칸에 넣어 저장해 주세요.", "err");
+          return;
+        }
+      }
+      var lastSave = parseInt(lsGet(SAVE_AT_KEY) || "0", 10);
+      if(lastSave && !isNaN(lastSave) && now - lastSave < SAVE_GAP_MS){
+        gSet("너무 자주 저장하고 있어요. " + Math.ceil((SAVE_GAP_MS - (now - lastSave)) / 1000) + "초 뒤에 다시 시도해 주세요.", "err");
+        return;
+      }
+      var keys = gCollect(), s = gSummary(keys);
+      if(!s.count){
+        gSet("저장할 설정이 없어요. 이 브라우저에서 아틀리에·허브를 먼저 써 보세요.", "err");
+        return;
+      }
+      var payload = { keys: keys, meta: { savedAt: new Date().toISOString(), from: SITE_KEY, count: s.count, kind: "guest" } };
+      var size = 0;
+      try{ size = JSON.stringify(payload).length; }catch(e){ size = 0; }
+      if(size > GUEST_MAX_CHARS){
+        gSet("저장하기엔 너무 커요 (" + Math.round(size / 1024) + "KB · 한 번에 4만 5천 자까지). 큰 항목: " + gBigKeys(keys) + " — 큰 항목을 백업으로 빼고 다시 눌러 주세요.", "err");
+        return;
+      }
+      busy = true; saveBtn.disabled = true;
+      gSet(code ? "내 코드로 저장하는 중..." : "새 코드를 발급받아 저장하는 중...", "info");
+      fetch(EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "guest_save", code: code, payload: payload })
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        busy = false; saveBtn.disabled = false;
+        if(!res || !res.ok) throw new Error((res && res.error) || "저장 실패");
+        var saved = normCode(res.code || code);
+        if(saved){ codeEl.value = saved; lsSet(CODE_KEY, saved); }
+        lsSet(SAVE_AT_KEY, String(Date.now()));
+        if(res.created) lsSet(ISSUE_AT_KEY, String(Date.now()));
+        refreshSaveLabel();
+        if(res.created) gSet("새 코드가 발급됐어요: " + saved + " — 복사해서 잘 챙겨 두세요! (" + s.count + "개 키 저장)", "ok");
+        else gSet("저장 완료! (" + (res.updated_at || "방금") + " · " + s.count + "개 키)", "ok");
+      })
+      .catch(function(err){
+        busy = false; saveBtn.disabled = false;
+        gSet("오류: " + errText(err), "err");
+      });
+    });
+
+    /* ── 불러오기: 코드로 조회해 방문자 개인화 키만 되돌려 씀 ── */
+    loadBtn.addEventListener("click", function(){
+      if(busy) return;
+      var raw = (codeEl.value || "").trim();
+      if(!raw){ gSet("불러오려면 내 동기화 코드를 입력해 주세요.", "err"); codeEl.focus(); return; }
+      var code = normCode(raw);
+      if(!CODE_RE.test(code)){
+        gSet("코드 형식이 올바르지 않아요. HW-XXXX-XXXX-XXXX 형태로 입력해 주세요.", "err");
+        codeEl.focus();
+        return;
+      }
+      if(!window.confirm("이 코드의 클라우드 기록으로 이 브라우저의 아틀리에·허브 설정을 덮어쓸까요? 저장하지 않은 메모는 사라질 수 있어요.")) return;
+      busy = true; loadBtn.disabled = true;
+      gSet("내 코드로 불러오는 중...", "info");
+      fetch(EXEC_URL + "?action=guest_load&code=" + encodeURIComponent(code))
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        busy = false; loadBtn.disabled = false;
+        if(!res || !res.ok) throw new Error((res && res.error) || "불러오기 실패");
+        var keys = res.payload && res.payload.keys;
+        if(!keys || typeof keys !== "object"){
+          gSet("이 코드에는 저장된 기록이 없어요. 먼저 다른 기기에서 '💾 내 코드로 저장'을 눌러 주세요.", "err");
+          return;
+        }
+        var n = 0, skipped = 0;
+        Object.keys(keys).forEach(function(k){
+          if(gSkip(k) || !gAllowed(k)){ skipped++; return; }     /* 보안 키는 되돌려 쓰지 않아요 */
+          if(keys[k] === null || keys[k] === undefined) return;
+          try{ localStorage.setItem(k, String(keys[k])); n++; }catch(e){}
+        });
+        codeEl.value = code;
+        lsSet(CODE_KEY, code);
+        refreshSaveLabel();
+        var when = res.updated_at || "";
+        var extra = skipped ? (" · 보안 키 " + skipped + "개는 건너뜀") : "";
+        gSet("불러오기 완료! (" + when + " · " + n + "개 키" + extra + ") 새로고침합니다...", "ok");
+        setTimeout(function(){ location.reload(); }, 800);
+      })
+      .catch(function(err){
+        busy = false; loadBtn.disabled = false;
+        gSet("오류: " + errText(err), "err");
+      });
+    });
+
+    /* ── 코드 입력칸: 대문자·자동 구분, 모달을 열면 저장해 둔 코드 자동 채움 ── */
+    codeEl.addEventListener("input", function(){
+      var raw = codeEl.value || "";
+      var up = raw.toUpperCase();
+      if(up !== raw){
+        var pos = codeEl.selectionStart;
+        codeEl.value = up;
+        try{ codeEl.setSelectionRange(pos, pos); }catch(e){}
+      }
+      refreshSaveLabel();
+    });
+    codeEl.addEventListener("blur", function(){
+      var v = normCode(codeEl.value);
+      codeEl.value = v;
+      refreshSaveLabel();
+    });
+    codeEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); saveBtn.click(); }
+    });
+    function prefill(){
+      var saved = lsGet(CODE_KEY);
+      if(saved && !codeEl.value){ codeEl.value = saved; }
+      refreshSaveLabel();
+    }
+    if(btn) btn.addEventListener("click", function(){ setTimeout(prefill, 0); });
+    prefill();
+
+    /* ── ? 설명: 마우스 호버(데스크톱) · 터치/클릭(모바일) ── */
+    var helpPinned = false, helpHover = false;
+    function paintHelp(){
+      var on = helpHover || helpPinned;
+      if(helpPanel) helpPanel.hidden = !on;
+      if(helpBtn){
+        helpBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        helpBtn.classList[on ? "add" : "remove"]("on");
+      }
+    }
+    if(helpBtn && helpPanel){
+      helpBtn.addEventListener("pointerenter", function(e){
+        if(e && e.pointerType === "mouse"){ helpHover = true; paintHelp(); }
+      });
+      helpBtn.addEventListener("pointerleave", function(e){
+        if(e && e.pointerType === "mouse"){ helpHover = false; paintHelp(); }
+      });
+      helpBtn.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        helpPinned = !helpPinned;
+        paintHelp();
+      });
+      document.addEventListener("click", function(e){
+        if(!helpPinned) return;
+        var t = e.target;
+        if(t === helpBtn || (helpBtn.contains && helpBtn.contains(t))) return;
+        helpPinned = false;
+        paintHelp();
+      });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && helpPinned){ helpPinned = false; paintHelp(); }
+      });
+    }
+  })();
+  /* ── GUEST_SYNC_END ── */
+  /* ── MASTER_SYNC_START · 패밀리 전체 마스터 동기화 ──
+     같은 도메인(whdhrdus07-beep.github.io)의 모든 아틀리에·허브가 localStorage 를 공유해요.
+     패밀리 사이트의 주요 키를 한 JSON 으로 묶어 site_key "master-family" 한 칸에 저장합니다.
+     서버(atelier-sync.gs)는 그대로라 save/load 규칙·PIN 3회 잠금(sync guard)도 그대로 따라요. */
+  var MASTER_SITE = "master-family";
+  var MASTER_PREFIXES = ["fih.", "builditHub.", "cutatelier.", "cutAtelier.", "aiAtelier.", "ba.", "fa.", "ia.", "ra.", "ca.", "yt.", "aa.", "ga."];
+  var MASTER_LABELS = [["fih.", "free-hub"], ["builditHub.", "buildit-hub"], ["cutatelier.", "cut-atelier"], ["cutAtelier.", "cut-atelier"],
+    ["aiAtelier.", "ai-atelier"], ["ba.", "beauty-atelier"], ["fa.", "font-atelier"], ["ia.", "illustration-atelier"], ["ra.", "review-atelier"], ["ca.", "cafe-atelier"], ["yt.", "youtube-atelier"], ["aa.", "archive-atelier"], ["ga.", "gifticon-atelier"]];
+  var MASTER_SKIP_EXACT = ["atelier.syncPin", "atelier_sync_fail_count", "atelier_sync_locked_until"];
+  var MASTER_SKIP_PREFIX = ["hwani_", "ia.k."];          /* 본인 모드·피드백·금고 열쇠는 저장하지 않아요 */
+  var MASTER_SKIP_TAIL = [".pin", ".outbox", ".cache", ".queue"];
+  var MASTER_MAX_CHARS = 45000;                          /* 구글 시트 한 칸 50,000자에서 여유를 둬요 */
+  var mUp = document.getElementById("asMasterUp");
+  var mDown = document.getElementById("asMasterDown");
+  var mStatus = document.getElementById("asMasterStatus");
+  var mInfo = document.getElementById("asMasterInfo");
+
+  function mSet(msg, isErr){
+    if(!mStatus) return;
+    mStatus.textContent = msg;
+    mStatus.style.color = isErr ? "#ff7b7b" : "#8ee6a8";
+  }
+  function mSkip(k){
+    var i;
+    for(i = 0; i < MASTER_SKIP_EXACT.length; i++){ if(k === MASTER_SKIP_EXACT[i]) return true; }
+    for(i = 0; i < MASTER_SKIP_PREFIX.length; i++){ if(k.indexOf(MASTER_SKIP_PREFIX[i]) === 0) return true; }
+    for(i = 0; i < MASTER_SKIP_TAIL.length; i++){
+      var t = MASTER_SKIP_TAIL[i];
+      if(k.length > t.length && k.slice(-t.length) === t) return true;
+    }
+    return false;
+  }
+  function mCollect(){
+    var out = {};
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(!k || mSkip(k)) continue;
+        for(var j = 0; j < MASTER_PREFIXES.length; j++){
+          if(k.indexOf(MASTER_PREFIXES[j]) === 0){ out[k] = localStorage.getItem(k); break; }
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function mSiteOf(k){
+    for(var i = 0; i < MASTER_LABELS.length; i++){ if(k.indexOf(MASTER_LABELS[i][0]) === 0) return MASTER_LABELS[i][1]; }
+    return "기타";
+  }
+  function mSummary(keys){
+    var names = Object.keys(keys), by = {}, parts = [];
+    for(var i = 0; i < names.length; i++){
+      var n = mSiteOf(names[i]);
+      by[n] = (by[n] || 0) + 1;
+    }
+    var seen = {};
+    for(var j = 0; j < MASTER_LABELS.length; j++){
+      var s = MASTER_LABELS[j][1];
+      if(seen[s] || !by[s]) continue;
+      seen[s] = 1;
+      parts.push(s + " " + by[s]);
+    }
+    if(by["기타"]) parts.push("기타 " + by["기타"]);
+    return { count: names.length, text: parts.join(" · ") };
+  }
+  function mRefreshInfo(){
+    if(!mInfo) return;
+    var s = mSummary(mCollect());
+    mInfo.textContent = s.count
+      ? ("이 브라우저에 모인 키 " + s.count + "개 · " + s.text)
+      : "아직 저장된 설정이 없어요. 이 브라우저에서 아틀리에를 써 보면 여기에 모여요.";
+  }
+  function mPayloadSize(payload){ try{ return JSON.stringify(payload).length; }catch(e){ return 0; } }
+  function mBigKeys(keys){
+    return Object.keys(keys)
+      .map(function(k){ return [k, String(keys[k] || "").length]; })
+      .sort(function(a, b){ return b[1] - a[1]; })
+      .slice(0, 3)
+      .map(function(x){ return x[0] + " (" + Math.max(1, Math.round(x[1] / 1024)) + "KB)"; })
+      .join(", ");
+  }
+
+  if(mUp) mUp.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ mSet("PIN을 입력해 주세요.", true); return; }
+    var keys = mCollect(), s = mSummary(keys);
+    if(!s.count){ mSet("저장할 설정이 없어요. 이 브라우저에서 아틀리에를 먼저 써 주세요.", true); return; }
+    var payload = { keys: keys, meta: { savedAt: new Date().toISOString(), from: SITE_KEY, count: s.count } };
+    var size = mPayloadSize(payload);
+    if(size > MASTER_MAX_CHARS){
+      mSet("한 번에 저장하기엔 너무 커요 (" + Math.round(size / 1024) + "KB · 시트 한 칸은 5만 자까지). 큰 항목: " + mBigKeys(keys) + " — 큰 항목을 백업으로 빼고 다시 눌러 주세요.", true);
+      return;
+    }
+    mSet("패밀리 전체를 저장하는 중... (" + s.count + "개 키 · " + Math.round(size / 1024) + "KB)", false);
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "set", pin: pin, site: MASTER_SITE, payload: payload })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error((res && res.error) || "저장 실패");
+      mSet("마스터 저장 완료! (" + (res.updatedAt || res.updated_at || "방금") + " · " + s.count + "개 키)", false);
+      mRefreshInfo();
+    })
+    .catch(function(err){ mSet("오류: " + (err && err.message ? err.message : err), true); });
+  });
+
+  if(mDown) mDown.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ mSet("PIN을 입력해 주세요.", true); return; }
+    if(!window.confirm("클라우드의 마스터 기록으로 이 브라우저의 아틀리에 설정을 덮어쓸까요? 저장하지 않은 메모는 사라질 수 있어요.")) return;
+    mSet("마스터를 불러오는 중...", false);
+    fetch(EXEC_URL + "?action=get&pin=" + encodeURIComponent(pin) + "&site=" + encodeURIComponent(MASTER_SITE))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error((res && res.error) || "불러오기 실패");
+      var keys = res.payload && res.payload.keys;
+      if(!keys || typeof keys !== "object"){ mSet("아직 저장된 마스터가 없어요. 먼저 '패밀리 전체 저장'을 눌러 주세요.", true); return; }
+      var n = 0, skipped = 0;
+      Object.keys(keys).forEach(function(k){
+        if(mSkip(k)){ skipped++; return; }                        /* 보안·임시 키는 되돌려 쓰지 않아요 */
+        if(keys[k] === null || keys[k] === undefined) return;
+        try{ localStorage.setItem(k, keys[k]); n++; }catch(e){}
+      });
+      var when = res.updatedAt || res.updated_at || "";
+      var extra = skipped ? (" · 보안 키 " + skipped + "개는 건너뜀") : "";
+      mSet("마스터 불러오기 완료! (" + when + " · " + n + "개 키" + extra + ") 새로고침합니다...", false);
+      setTimeout(function(){ location.reload(); }, 700);
+    })
+    .catch(function(err){ mSet("오류: " + (err && err.message ? err.message : err), true); });
+  });
+
+  if(btn) btn.addEventListener("click", function(){ setTimeout(mRefreshInfo, 0); });
+  /* ── 📄 JSON 파일 백업·불러오기 (기프티콘 아틀리에 데이터) ── */
+  var asJsonExp = document.getElementById("asJsonExport");
+  var asJsonImp = document.getElementById("asJsonImport");
+  if(asJsonExp) asJsonExp.addEventListener("click", function(){ modal.classList.remove("open"); if(window.gaExportJson) window.gaExportJson(); });
+  if(asJsonImp) asJsonImp.addEventListener("click", function(){ modal.classList.remove("open"); if(window.gaImportJson) window.gaImportJson(); });
+  /* ── MASTER_SYNC_END ── */
+})();
+</script>
+<!-- /ATELIER_SYNC_WIDGET -->
+<!-- HWANI_SYNC_GUARD -->
+<script>
+/* ===== 동기화 PIN 3회 오류 잠금 (atelier sync guard) =====
+   - 인증 실패(pin_mismatch)만 실패로 셉니다. 네트워크 오류·기타 오류는 세지 않습니다.
+   - 3회 연속 실패 → 30분 잠금 (localStorage 저장, 새로고침해도 유지)
+   - PIN이 맞아 ok:true 를 받으면 실패·잠금 기록을 지우고 본인 모드(hwani_owner_mode=1)를 켭니다.
+*/
+(function(){
+  "use strict";
+  var FAIL_KEY = "atelier_sync_fail_count";
+  var LOCK_KEY = "atelier_sync_locked_until";
+  var OWNER_KEY = "hwani_owner_mode";
+  var MAX_FAIL = 3;
+  var LOCK_MIN = 30;
+  var LOCK_MS = LOCK_MIN * 60 * 1000;
+  var SYNCEXEC = /script\.google\.com\/macros\/s\//;
+
+  function g(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function s(k,v){ try{ window.localStorage.setItem(k,String(v)); }catch(e){} }
+  function d(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  function fails(){ var n = parseInt(g(FAIL_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function lockUntil(){ var n = parseInt(g(LOCK_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function leftMs(){ var u = lockUntil(); return u > Date.now() ? (u - Date.now()) : 0; }
+  function locked(){ return leftMs() > 0; }
+  function leftText(){
+    var ms = leftMs(), min = Math.ceil(ms / 60000);
+    if(min >= 60) return Math.ceil(min / 60) + "시간";
+    return Math.max(1, min) + "분";
+  }
+  function lockText(){ return "3회 연속 오류로 시도가 제한되었습니다. " + leftText() + " 뒤에 다시 시도해 주세요."; }
+  function failText(n){
+    if(n >= MAX_FAIL) return lockText();
+    return "비밀번호가 틀렸습니다 (" + n + "/" + MAX_FAIL + "). " + (MAX_FAIL - n) + "번 더 틀리면 " + LOCK_MIN + "분간 시도가 제한됩니다.";
+  }
+  /* 인증 실패만 셉니다. 서버가 영문 코드(pin_mismatch)를 주기도, 한글 문구(PIN이 일치하지 않습니다)를 주기도 합니다. */
+  function isAuthError(m){
+    var t = String(m || "");
+    if(/pin_mismatch|pinMismatch|pin_not_found|invalid.?pin|wrong.?pin|unauthor|forbidden|invalid.?password/i.test(t)) return true;
+    if(/일치하지 않|맞지 않|틀렸|잘못된/i.test(t) && /pin|비밀번호|암호|코드/i.test(t)) return true;
+    return false;
+  }
+  function isFeedbackRequest(init){
+    try{
+      var b = init && init.body;
+      if(typeof b === "string") return /"action"\s*:\s*"feedback"/i.test(b);
+    }catch(e){}
+    return false;
+  }
+  function isGuestRequest(init){
+    try{
+      var b = init && init.body;
+      if(typeof b === "string") return /"action"\s*:\s*"guest_(save|load)"/i.test(b);
+    }catch(e){}
+    return false;
+  }
+  /* 피드백·방문자 코드 동기화·배포 확인(ping)은 운영자 PIN 동기화가 아니므로 이 가드가 건드리지 않습니다.
+     (방문자 코드 동기화가 성공해도 운영자 모드를 켜지 않고, 3회 오류 잠금에도 막히지 않아요) */
+  function isNotSync(url, init){
+    return isFeedbackRequest(init) || isGuestRequest(init) || /[?&]action=(ping|guest_load|guest_save)(&|$)/i.test(String(url || ""));
+  }
+
+  /* ── 화면 반영 ── */
+  var CTRL_IDS = ["asPin", "asUpload", "asDownload", "sheetSave", "btnSheetRefresh", "asMasterUp", "asMasterDown"];
+  function el(id){ return document.getElementById(id); }
+  function applyUI(){
+    var on = locked();
+    for(var i=0;i<CTRL_IDS.length;i++){
+      var e = el(CTRL_IDS[i]);
+      if(!e) continue;
+      if(on){
+        e.disabled = true;
+        e.style.opacity = ".5";
+        e.style.cursor = "not-allowed";
+        if(e.tagName === "BUTTON") e.setAttribute("aria-disabled", "true");
+        try{ e.dataset.syncLocked = "1"; }catch(err){}   /* 가드가 잠근 요소라고 표시해 둬요 */
+      }else if(e.getAttribute("aria-disabled") === "true" || (e.dataset && e.dataset.syncLocked)){
+        /* 잠금이 풀리면 PIN 입력칸처럼 BUTTON 이 아닌 요소도 함께 되살려요 */
+        e.disabled = false;
+        e.style.opacity = "";
+        e.style.cursor = "";
+        e.removeAttribute("aria-disabled");
+        try{ delete e.dataset.syncLocked; }catch(err){}
+      }
+    }
+    var st = el("asStatus");
+    if(st && on && !/시도가 제한/.test(st.textContent || "")){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }
+    return on;
+  }
+  function noteSuccess(){
+    d(FAIL_KEY); d(LOCK_KEY);
+    s(OWNER_KEY, "1");
+    try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e){}
+    applyUI();
+  }
+  function noteFail(){
+    var n = fails() + 1;
+    s(FAIL_KEY, n);
+    if(n >= MAX_FAIL){
+      s(LOCK_KEY, Date.now() + LOCK_MS);
+      applyUI();
+      return lockText();
+    }
+    applyUI();
+    return failText(n);
+  }
+
+  /* ── 동기화 요청(fetch) 가로채기: 인증 실패만 세고, 막혔을 때는 요청 자체를 보내지 않음 ── */
+  var origFetch = window.fetch;
+  if(typeof origFetch === "function"){
+    window.fetch = function(input, init){
+      var url = "";
+      try{ url = (typeof input === "string") ? input : ((input && input.url) || ""); }catch(e){}
+      if(!SYNCEXEC.test(url) || (init && init.method && String(init.method).toUpperCase() === "OPTIONS") || isNotSync(url, init)){
+        return origFetch.apply(this, arguments);
+      }
+      if(locked()){
+        var body = JSON.stringify({ ok: false, error: lockText() });
+        try{
+          return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": "application/json" } }));
+        }catch(e){
+          return Promise.reject(new Error(lockText()));
+        }
+      }
+      return origFetch.apply(this, arguments).then(function(res){
+        if(!res || res.status !== 200) return res;
+        var reading;
+        try{ reading = res.clone().text(); }catch(e){ return res; }
+        return reading.then(function(txt){
+          var data;
+          try{ data = JSON.parse(txt); }catch(e){ return res; }
+          if(!data || typeof data !== "object") return res;
+          if(data.ok === true){ noteSuccess(); return res; }
+          if(data.ok === false && isAuthError(data.error)){
+            var msg = noteFail();
+            try{
+              data.error = msg;
+              return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+            }catch(e){ return res; }
+          }
+          return res;
+        }).catch(function(){ return res; });
+      });
+    };
+  }
+
+  /* ── 모달을 열 때 남은 시도 안내 / 잠금 안내 ── */
+  function onOpen(){
+    var st = el("asStatus");
+    if(!st) return;
+    if(locked()){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }else if(fails() > 0){
+      st.textContent = "비밀번호를 " + fails() + "번 틀렸습니다 (" + fails() + "/" + MAX_FAIL + ").";
+      st.style.color = "#ff7b7b";
+    }
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest("#atelierSyncBtn")){ setTimeout(function(){ applyUI(); onOpen(); }, 30); }
+    if(t.closest("#asUpload,#asDownload,#sheetSave,#btnSheetRefresh,#asMasterUp,#asMasterDown") && locked()){
+      setTimeout(function(){ applyUI(); }, 0);
+    }
+  }, true);
+
+  function boot(){
+    applyUI();
+    window.addEventListener("focus", function(){ if(!locked()) applyUI(); });
+    setInterval(function(){ if(!locked() && document.querySelector('[aria-disabled="true"],[data-sync-locked]')) applyUI(); }, 15000);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* 점검·복구용 (본인만 쓰는 값) */
+  window.HwaniSyncGuard = {
+    fails: fails,
+    locked: locked,
+    lockText: lockText,
+    reset: function(){ d(FAIL_KEY); d(LOCK_KEY); applyUI(); }
+  };
+})();
+</script>
+<!-- /HWANI_SYNC_GUARD -->
+<!-- HWANI_OWNER_BADGE -->
+<button id="hwaniOwnerBadge" type="button" hidden data-tip="클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시" aria-label="운영자 모드 꺼짐 · 클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시" aria-pressed="false">🔒 운영자 모드</button>
+<!-- /HWANI_OWNER_BADGE -->
+<!-- HWANI_OWNER_GUARD -->
+<script>
+/* ===== 화니 본인 전용 · 운영자 모드 가드 =====
+   - 운영자 모드: localStorage hwani_owner_mode = "1"(켜짐) / "0"(꺼짐) / 없음(자동 판단)
+   - 켜는 길: ?owner=1 · #owner · 🔄 동기화 PIN 인증 성공 · Ctrl/Cmd+Shift+P ·
+              패밀리 바 라벨 5번 클릭 · (일러스트) body.unlocked
+   - 이 브라우저에서 한 번이라도 운영자 인증을 거치면 localStorage hwani_owner_unlocked = "1" 을 남겨
+     🔓/🔒 운영자 모드 배지를 계속 보여줍니다. 한 번도 인증하지 않은 방문자에게는 배지가 보이지 않아요.
+   - 패밀리 바는 누구에게나 그대로 보이고, 운영자 전용 탭([data-owner-only]: 유튜브·아카이브·일러스트 아틀리에·포트폴리오)만
+     운영자 모드일 때 표시돼요. 배지 터치: 불 켜짐(🔓) ↔ 불 꺼짐(🔒) 토글.
+   - toggle() 은 hwaniowner CustomEvent(detail.owner)를 발행해 잠금 페이지들이 새로고침 없이 열리고 닫혀요. */
+(function(){
+  "use strict";
+  var STATE_KEY = "hwani_owner_mode";                 /* "1" 켬 · "0" 끔 · 없음 자동 판단 */
+  var CAPABLE_KEY = "hwani_owner_unlocked";           /* "1" 이 브라우저에서 운영자 인증을 한 번이라도 거침 */
+
+  function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+  function fire(owner){
+    try{ window.dispatchEvent(new CustomEvent("hwaniowner", { detail: { owner: owner } })); }
+    catch(e){ try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e2){} }
+  }
+
+  function lockOpen(){ return !!(document.body && document.body.classList.contains("unlocked")); }
+  function isOwner(){
+    var s = ls(STATE_KEY);
+    if(s === "1") return true;
+    if(s === "0") return false;
+    return lockOpen();
+  }
+  function isCapable(){
+    if(ls(CAPABLE_KEY) === "1") return true;
+    return isOwner();                                 /* 켜져 있으면 곧 인증한 것 — 옛 hwani_owner_mode="1" 자동 이관 */
+  }
+
+  var _lastOwner = null, _ownerRendering = false;
+  function render(){
+    if(_ownerRendering) return isOwner();
+    _ownerRendering = true;
+    var on = isOwner();
+    var prev = _lastOwner;
+    _lastOwner = on;
+    if(on) lset(CAPABLE_KEY, "1");                    /* 한 번이라도 켜졌으면 이 브라우저는 운영자 인증을 거친 브라우저 */
+    var capable = isCapable();
+    var root = document.documentElement;
+    if(on) root.classList.add("hwani-owner"); else root.classList.remove("hwani-owner");
+    if(capable) root.classList.add("hwani-owner-capable"); else root.classList.remove("hwani-owner-capable");
+    var els = document.querySelectorAll("[data-owner-only]");
+    for(var i=0;i<els.length;i++){
+      if(on){ els[i].removeAttribute("hidden"); els[i].hidden = false; }
+      else { els[i].setAttribute("hidden",""); els[i].hidden = true; }
+    }
+    var b = document.getElementById("hwaniOwnerBadge");
+    if(b){
+      b.hidden = !capable;
+      b.textContent = on ? "🔓 운영자 모드" : "🔒 운영자 모드";
+      var tip = on ? "클릭하면 운영자 모드를 끕니다 · 운영자 전용 탭 숨김" : "클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시";
+      b.setAttribute("data-tip", tip);
+      b.setAttribute("aria-label", (on ? "운영자 모드 켜짐" : "운영자 모드 꺼짐") + " · " + tip);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    _ownerRendering = false;
+    if(prev !== null && prev !== on) fire(on);
+    return on;
+  }
+  function toast(text){
+    var el = document.getElementById("hwaniOwnerToast");
+    if(!el){
+      el = document.createElement("div");
+      el.id = "hwaniOwnerToast";
+      el.setAttribute("role","status");
+      el.setAttribute("aria-live","polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.className = "on";
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.className = ""; }, 2200);
+  }
+  function toggle(){
+    var next = !isOwner();
+    lset(STATE_KEY, next ? "1" : "0");
+    if(next) lset(CAPABLE_KEY, "1");
+    render();
+    toast(next ? "🔓 운영자 모드 켜짐 · 운영자 전용 탭 표시" : "🔒 운영자 모드 꺼짐 · 운영자 전용 탭 숨김");
+    fire(next);
+    return next;
+  }
+  function bindBadge(){
+    var b = document.getElementById("hwaniOwnerBadge");
+    if(!b) return;
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); toggle(); });
+  }
+
+  /* 1) URL로 열기: ?owner=1 · ?owner=0 · #owner  (적용 뒤 주소창은 깨끗하게) */
+  try{
+    var q = window.location.search || "", h = window.location.hash || "", m = null;
+    if(/[?&]owner=(1|true|on)(&|$|#)/i.test(q)) m = "1";
+    else if(/[?&]owner=(0|false|off)(&|$|#)/i.test(q)) m = "0";
+    else if(/^#owner(\b|$)/i.test(h)) m = "1";
+    if(m){
+      lset(STATE_KEY, m);
+      if(m === "1") lset(CAPABLE_KEY, "1");           /* ?owner=1 · #owner 로 들어온 것도 운영자 인증 */
+      if(window.history && window.history.replaceState){
+        var nq = q.replace(/([?&])owner=(1|true|on|0|false|off)(?=&|$)/i, "$1");
+        if(nq === "?" || nq === "&") nq = "";
+        else { nq = nq.replace(/^&/, "?").replace(/[?&]$/, "").replace(/\?&/, "?"); }
+        var nh = /^#owner(\b|$)/i.test(h) ? "" : h;
+        window.history.replaceState(null, "", window.location.pathname + nq + nh);
+      }
+    }
+  }catch(e){}
+
+  /* 2) 패밀리 바 라벨 등 링크가 아닌 곳 5번 연속 클릭 */
+  var taps = 0, tapT = null;
+  function bump(){
+    taps++;
+    clearTimeout(tapT);
+    tapT = setTimeout(function(){ taps = 0; }, 2600);
+    if(taps >= 5){ taps = 0; toggle(); }
+  }
+  function bindNavs(){
+    var navs = document.querySelectorAll('[aria-label="패밀리 사이트"]');
+    for(var i=0;i<navs.length;i++){
+      (function(nav){
+        nav.addEventListener("click", function(e){
+          var t = e.target;
+          if(t && t.closest && t.closest("a")) return;
+          bump();
+        });
+      })(navs[i]);
+    }
+  }
+  /* 3) 단축키 Ctrl/Cmd + Shift + P */
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    if(k === "p" && e.shiftKey && (e.ctrlKey || e.metaKey)){ e.preventDefault(); toggle(); }
+  }, false);
+
+  /* 4) 잠금 해제 · 동기화 성공 · 창 복귀 때 다시 판단 */
+  function boot(){
+    bindBadge();
+    render();
+    bindNavs();
+    if(window.MutationObserver && document.body){
+      try{ new MutationObserver(function(){ render(); }).observe(document.body, { attributes:true, attributeFilter:["class"] }); }catch(e){}
+    }
+    window.addEventListener("hwaniowner", render);
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest("#atelierSyncModal,#sheetForm,#btnSheetRefresh,#asSave,#lockForm")) setTimeout(render, 700);
+    }, true);
+    window.addEventListener("focus", function(){ setTimeout(render, 150); });
+    window.addEventListener("storage", function(e){ if(e.key === STATE_KEY || e.key === CAPABLE_KEY) render(); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /HWANI_OWNER_GUARD -->
+<!-- HWANI_FEEDBACK -->
+<script>
+/* ===== 💬 피드백 창 (의견 · 버그 · 업데이트 제안) =====
+   - 8개 아틀리에·허브 공용. 🔄 동기화 버튼 위에 버튼을 만듭니다.
+   - 전송: atelier-sync 웹 앱에 {action:"feedback"} 로 POST (PIN 불필요)
+   - 보안: 보이지 않는 문자 제거 · 태그/스크립트/링크 패턴 차단 · 500자/닉네임 30자 · 30초 쿨다운
+   - 실패(아직 배포 전·네트워크 오류)면 내용을 이 브라우저에 임시 보관합니다.
+*/
+(function(){
+  "use strict";
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var TYPES = ["의견", "버그", "업데이트 제안"];
+  var MAX_LEN = 500;          /* 내용 500자 */
+  var NICK_MAX = 30;          /* 닉네임 30자 */
+  var COOL_MS = 30 * 1000;    /* 30초 연속 제출 쿨다운 */
+  var NICK_KEY = "hwani_feedback_nick";
+  var DRAFT_KEY = "hwani_feedback_outbox";
+  var COOL_KEY = "hwani_feedback_last_at";
+
+  /* 보이지 않는 문자(제로폭·방향 제어·BOM)와 ASCII 제어 문자 */
+  var INVISIBLE_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
+  var CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+  function siteKey(){
+    try{
+      var parts = (location.pathname || "/").split("/").filter(Boolean);
+      return parts.length ? parts[0] : "home";
+    }catch(e){ return "home"; }
+  }
+  function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+
+  function cleanText(v){
+    return String(v === null || v === undefined ? "" : v).replace(INVISIBLE_RE, "").replace(CONTROL_RE, "");
+  }
+  /* 태그·스크립트·링크로 쓰일 수 있는 패턴 */
+  function looksDangerous(s){
+    if(!s) return false;
+    if(/[<>]/.test(s)) return true;
+    if(/javascript\s*:/i.test(s)) return true;
+    if(/data\s*:/i.test(s)) return true;
+    if(/\bon[a-z]+\s*=/i.test(s)) return true;
+    if(/<\s*(script|iframe|img|svg|object|embed|style|link)/i.test(s)) return true;
+    return false;
+  }
+  function coolLeft(){
+    var t = parseInt(ls(COOL_KEY) || "0", 10);
+    if(!t || isNaN(t)) return 0;
+    var left = COOL_MS - (Date.now() - t);
+    return left > 0 ? left : 0;
+  }
+
+  /* 아직 피드백 접수 버전이 배포되지 않았을 때 나오는 응답인지 */
+  function looksNotDeployed(msg){
+    var m = String(msg || "");
+    if(!m) return true;
+    return /일치하지 않|알 수 없는|unknown|not found|not_found|no action|feedback/i.test(m);
+  }
+
+  function readDrafts(){
+    try{ var v = JSON.parse(ls(DRAFT_KEY) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+  }
+  function saveDraft(d){
+    var list = readDrafts().filter(function(x){ return !(x && x.site === d.site); });
+    list.push(d);
+    while(list.length > 10) list.shift();
+    lset(DRAFT_KEY, JSON.stringify(list));
+  }
+  function dropDraft(){
+    var list = readDrafts().filter(function(x){ return !(x && x.site === siteKey()); });
+    lset(DRAFT_KEY, JSON.stringify(list));
+  }
+
+  function css(){
+    return ""
+    + "#hwaniFeedbackBtn{position:fixed;right:16px;bottom:64px;z-index:9990;display:inline-flex;align-items:center;gap:6px;"
+    + "padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(19,24,33,.92);color:#eef2f7;"
+    + "font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);"
+    + "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif}"
+    + "#hwaniFeedbackBtn:hover{transform:translateY(-1px);border-color:#5ad1a0}"
+    + "#hwaniFeedbackModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;"
+    + "background:rgba(0,0,0,.58);padding:16px;box-sizing:border-box}"
+    + "#hwaniFeedbackModal.open{display:flex}"
+    + ".hwfb-card{width:100%;max-width:400px;max-height:calc(100vh - 40px);overflow:auto;background:#151a23;color:#eef2f7;"
+    + "border:1px solid #2b3547;border-radius:16px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.5);"
+    + "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif;box-sizing:border-box}"
+    + ".hwfb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}"
+    + ".hwfb-title{font-size:15px;font-weight:800}"
+    + ".hwfb-close{background:none;border:none;color:#93a1b5;font-size:18px;cursor:pointer;padding:4px 8px;line-height:1}"
+    + ".hwfb-desc{font-size:12.5px;color:#9aa7ba;line-height:1.5;margin:0 0 12px}"
+    + ".hwfb-label{display:block;font-size:11.5px;color:#9aa7ba;margin:0 0 5px;font-weight:700;letter-spacing:.02em}"
+    + ".hwfb-types{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}"
+    + ".hwfb-type{flex:1 1 auto;padding:8px 10px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#c8d2e0;"
+    + "font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}"
+    + ".hwfb-type[aria-pressed=\"true\"]{background:#5ad1a0;border-color:#5ad1a0;color:#0d1117}"
+    + ".hwfb-input,.hwfb-text{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;"
+    + "background:#0d1117;color:#eef2f7;font-size:13px;outline:none;font-family:inherit}"
+    + ".hwfb-input:focus,.hwfb-text:focus{border-color:#5ad1a0}"
+    + ".hwfb-input{margin-bottom:12px}"
+    + ".hwfb-text{min-height:110px;resize:vertical;line-height:1.55}"
+    + ".hwfb-count{text-align:right;font-size:11px;color:#6f7d92;margin:4px 0 0}"
+    + ".hwfb-send{width:100%;margin-top:12px;padding:11px 12px;border-radius:10px;border:none;background:#5ad1a0;color:#0d1117;"
+    + "font-size:13.5px;font-weight:800;cursor:pointer}"
+    + ".hwfb-send:disabled{opacity:.55;cursor:progress}"
+    + ".hwfb-status{min-height:18px;margin-top:10px;font-size:12px;line-height:1.45;color:#9aa7ba}"
+    + ".hwfb-status.ok{color:#8ee6a8}"
+    + ".hwfb-status.bad{color:#ff8b8b}"
+    + "@media (max-width:420px){#hwaniFeedbackBtn{right:12px;bottom:60px;padding:8px 12px;font-size:12px}}";
+  }
+
+  function build(){
+    if(document.getElementById("hwaniFeedbackBtn")) return;
+
+    var st = document.createElement("style");
+    st.id = "hwaniFeedbackStyle";
+    st.textContent = css();
+    document.head.appendChild(st);
+
+    var btn = document.createElement("button");
+    btn.id = "hwaniFeedbackBtn";
+    btn.type = "button";
+    btn.title = "의견·버그·업데이트 제안 보내기";
+    btn.textContent = "💬 피드백";
+
+    var modal = document.createElement("div");
+    modal.id = "hwaniFeedbackModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "의견 보내기");
+    modal.innerHTML = ''
+      + '<div class="hwfb-card">'
+      + '  <div class="hwfb-head"><div class="hwfb-title">💬 의견 보내기</div>'
+      + '    <button class="hwfb-close" type="button" aria-label="닫기">✕</button></div>'
+      + '  <p class="hwfb-desc">이 사이트에서 불편했던 점, 바라는 점, 새로 넣으면 좋을 기능을 적어 주세요.</p>'
+      + '  <span class="hwfb-label">종류</span>'
+      + '  <div class="hwfb-types" role="group" aria-label="의견 종류"></div>'
+      + '  <span class="hwfb-label">닉네임 (비우면 익명 · ' + NICK_MAX + '자까지)</span>'
+      + '  <input class="hwfb-input" type="text" maxlength="' + NICK_MAX + '" placeholder="닉네임" autocomplete="nickname" />'
+      + '  <span class="hwfb-label">내용 (' + MAX_LEN + '자까지)</span>'
+      + '  <textarea class="hwfb-text" maxlength="' + MAX_LEN + '" placeholder="예: 빌드잇 허브에서 월드 카드가 가끔 두 번 뜨는 것 같아요."></textarea>'
+      + '  <div class="hwfb-count">0 / ' + MAX_LEN + '</div>'
+      + '  <button class="hwfb-send" type="button">보내기</button>'
+      + '  <div class="hwfb-status" role="status" aria-live="polite"></div>'
+      + '</div>';
+
+    document.body.appendChild(btn);
+    document.body.appendChild(modal);
+
+    var typesBox = modal.querySelector(".hwfb-types");
+    var nickEl = modal.querySelector(".hwfb-input");
+    var textEl = modal.querySelector(".hwfb-text");
+    var countEl = modal.querySelector(".hwfb-count");
+    var sendBtn = modal.querySelector(".hwfb-send");
+    var statusEl = modal.querySelector(".hwfb-status");
+    var closeBtn = modal.querySelector(".hwfb-close");
+    var current = TYPES[0];
+    var coolTimer = null;
+    var sending = false;
+
+    TYPES.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hwfb-type";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function(){
+        current = t;
+        Array.prototype.forEach.call(typesBox.querySelectorAll(".hwfb-type"), function(o){
+          o.setAttribute("aria-pressed", o === b ? "true" : "false");
+        });
+      });
+      typesBox.appendChild(b);
+    });
+
+    function setStatus(msg, kind){
+      statusEl.textContent = msg || "";
+      statusEl.className = "hwfb-status" + (kind ? " " + kind : "");
+    }
+    function updateCount(){ countEl.textContent = String((textEl.value || "").length) + " / " + MAX_LEN; }
+    function setType(t){
+      if(TYPES.indexOf(t) < 0) return;
+      current = t;
+      Array.prototype.forEach.call(typesBox.querySelectorAll(".hwfb-type"), function(o){
+        o.setAttribute("aria-pressed", o.textContent === t ? "true" : "false");
+      });
+    }
+
+    function paintCooldown(){
+      var left = coolLeft();
+      if(left > 0){
+        if(!sending){
+          sendBtn.disabled = true;
+          setStatus("도배 방지를 위해 " + Math.ceil(left / 1000) + "초 뒤에 다시 보낼 수 있어요.", "");
+        }
+        if(!coolTimer){
+          coolTimer = setInterval(function(){
+            var l = coolLeft();
+            if(l <= 0){
+              clearInterval(coolTimer); coolTimer = null;
+              if(!sending){ sendBtn.disabled = false; setStatus("", ""); }
+              return;
+            }
+            if(!sending) setStatus("도배 방지를 위해 " + Math.ceil(l / 1000) + "초 뒤에 다시 보낼 수 있어요.", "");
+          }, 1000);
+        }
+      }else if(coolTimer){
+        clearInterval(coolTimer); coolTimer = null;
+        if(!sending) sendBtn.disabled = false;
+      }
+    }
+
+    function open(){
+      nickEl.value = ls(NICK_KEY) || "";
+      var draft = readDrafts().filter(function(x){ return x && x.site === siteKey(); })[0];
+      if(draft && !textEl.value){
+        textEl.value = cleanText(draft.text || "");
+        setType(draft.type || TYPES[0]);
+        if(draft.nick && !nickEl.value) nickEl.value = cleanText(draft.nick).slice(0, NICK_MAX);
+        setStatus("임시로 담아 둔 내용을 불러왔어요. 다시 보내 볼 수 있어요.", "");
+      }
+      updateCount();
+      modal.classList.add("open");
+      paintCooldown();
+      setTimeout(function(){ try{ textEl.focus(); }catch(e){} }, 40);
+    }
+    function close(){ modal.classList.remove("open"); }
+
+    btn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function(e){ if(e.target === modal) close(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("open")) close(); });
+    textEl.addEventListener("input", updateCount);
+
+    sendBtn.addEventListener("click", function(){
+      if(sending) return;
+      if(coolLeft() > 0){ paintCooldown(); return; }
+
+      /* 1) 보이지 않는 문자·제어 문자 제거 (저장 전 완전 제거) */
+      var rawText = textEl.value || "";
+      var rawNick = nickEl.value || "";
+      var text = cleanText(rawText).trim();
+      var nick = cleanText(rawNick).trim().slice(0, NICK_MAX);
+      var removed = (text !== rawText.trim()) || (nick !== rawNick.trim().slice(0, NICK_MAX));
+      if(text !== rawText){ textEl.value = text; updateCount(); }
+      if(nick !== rawNick){ nickEl.value = nick; }
+
+      if(!text){ setStatus("내용을 적어 주세요.", "bad"); textEl.focus(); return; }
+      if(text.length > MAX_LEN){ setStatus("내용은 " + MAX_LEN + "자까지 보낼 수 있어요.", "bad"); return; }
+
+      /* 2) 태그·스크립트·링크 패턴 차단 */
+      if(looksDangerous(text) || looksDangerous(nick)){
+        setStatus("태그·스크립트·링크로 보이는 글자는 보낼 수 없어요. 일반 텍스트로 다시 적어 주세요.", "bad");
+        return;
+      }
+
+      if(removed) setStatus("보이지 않는 문자를 지우고 보냅니다.", "");
+
+      lset(NICK_KEY, nick);
+      sending = true;
+      sendBtn.disabled = true;
+      setStatus("보내는 중...", "");
+
+      var payload = { action: "feedback", site: siteKey(), type: current, nick: nick || "익명", text: text, page: location.href };
+      fetch(EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.text(); }).then(function(t){
+        var d = null;
+        try{ d = JSON.parse(t); }catch(e){ d = null; }
+        sending = false;
+        if(d && d.ok === true){
+          lset(COOL_KEY, String(Date.now()));
+          dropDraft();
+          textEl.value = "";
+          updateCount();
+          setStatus("의견이 전달되었습니다!", "ok");
+          setTimeout(function(){ if(statusEl.textContent === "의견이 전달되었습니다!") close(); }, 1800);
+          paintCooldown();
+          return;
+        }
+        var msg = (d && d.error) ? String(d.error) : "";
+        saveDraft({ site: siteKey(), type: current, nick: nick, text: text, at: new Date().toISOString() });
+        sendBtn.disabled = false;
+        if(looksNotDeployed(msg)){
+          setStatus("아직 피드백 접수 준비 중이에요. 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        }else{
+          setStatus("아직 접수되지 않았어요(" + msg + "). 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        }
+      }).catch(function(){
+        sending = false;
+        saveDraft({ site: siteKey(), type: current, nick: nick, text: text, at: new Date().toISOString() });
+        setStatus("지금은 보내지 못했어요. 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        sendBtn.disabled = false;
+      });
+    });
+  }
+
+  function boot(){
+    if(!document.body) return;
+    build();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /HWANI_FEEDBACK -->
+</body>
+</html>
