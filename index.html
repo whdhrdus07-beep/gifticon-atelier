@@ -1924,6 +1924,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 .as-gs-status{margin-top:8px;font-size:12px;color:#9aa7ba;min-height:18px;line-height:1.45}
 .as-gs-note{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#77839a;letter-spacing:-.1px}
 .as-op-h{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2b3547;font-size:13px;font-weight:800;color:#eef2f7}
+html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
 </style>
 <section class="as-gs" aria-label="방문자 클라우드 동기화">
   <div class="as-gs-h">
@@ -1941,8 +1942,10 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   <div id="asGuestStatus" class="as-gs-status" role="status" aria-live="polite"></div>
   <p class="as-gs-note">※ 이름·이메일 등 개인정보는 수집하지 않으며, 랜덤 코드로는 가짜 기프티콘 등 공개 설정만 저장됩니다. 진짜 보관함·알림 설정은 🔐 운영자 동기화에만 포함돼요.</p>
 </section>
-<div class="as-op-h">🔐 운영자 동기화</div>
 <!-- /ATELIER_GUEST_SYNC -->
+<!-- ATELIER_OWNER_ONLY_START -->
+<div class="as-owner-only" data-owner-only hidden>
+<div class="as-op-h">🔐 운영자 동기화</div>
     <p class="as-desc">현재 사이트(<b>gifticon-atelier</b>)의 기프티콘 아틀리에 설정·진짜 보관함·알림 규칙을 구글 시트에 저장하거나, 다른 기기에서 저장한 내용을 불러옵니다.</p>
     <p class="as-desc" id="asOwnerNote" style="color:#cfe0ff;background:#1a2740;border:1px solid #39518a;border-radius:10px;padding:8px 10px;margin:0 0 12px">🔐 운영자 시트 동기화 시 진짜 기프티콘·알림 설정까지 함께 저장되어 매일 오전 10시 알림 루틴과 연동됩니다.</p>
     <div class="as-row">
@@ -1969,6 +1972,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   <div id="asMasterStatus" class="as-status"></div>
 </div>
 <!-- /ATELIER_MASTER_SYNC -->
+</div>
+<!-- /ATELIER_OWNER_ONLY_END -->
 <style>
 .as-json{border-top:1px solid #2b3547;margin-top:16px;padding-top:14px}
 .as-json-h{font-size:13px;font-weight:800;color:#eef2f7;margin:0 0 6px}
