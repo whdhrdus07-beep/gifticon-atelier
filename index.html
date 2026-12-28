@@ -229,7 +229,7 @@ html.hwani-owner .visitor-note{display:none !important}
 .vcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
 .vcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .vcard[data-status="used"]{opacity:.84}
-.vthumb{position:relative;height:118px;background:linear-gradient(140deg,var(--card-2),#ffe9d6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vthumb{position:relative;height:150px;background:linear-gradient(140deg,var(--card-2),#ffe9d6);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .vthumb img{width:100%;height:100%;object-fit:cover}
 .vthumb .vemo{font-size:40px;filter:saturate(.9)}
 .vthumb .vribbon{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.94);color:var(--text-2);box-shadow:0 4px 10px rgba(0,0,0,.08)}
@@ -246,6 +246,44 @@ html.hwani-owner .visitor-note{display:none !important}
 .vmeta.memo{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vacts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
 .vacts .btn{flex:1 1 auto;padding:7px 8px;font-size:11.5px}
+
+/* ---------- 노션 실시간 연동 · 쿠폰번호 · 크게 보기 ---------- */
+.notion-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#fff8f0,#fff1e2);box-shadow:var(--shadow);margin-bottom:14px}
+.notion-bar .btn{flex:none}
+.notion-used{flex:none}
+.notion-status{flex:1 1 220px;min-width:0;font-size:12px;font-weight:650;color:var(--text-2);line-height:1.5}
+.notion-status.ok{color:#147a54}
+.notion-status.warn{color:#b4590c}
+.notion-status.err{color:var(--red)}
+.vthumb-btn{display:block;width:100%;height:100%;position:relative;cursor:zoom-in;background:#fff}
+.vthumb-btn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.vthumb-btn img{width:100%;height:100%;object-fit:contain;display:block}
+.vthumb-btn .vzoom{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:rgba(20,16,14,.72);color:#fff;font-size:10.5px;font-weight:750;letter-spacing:.01em;opacity:0;transition:opacity .15s}
+.vthumb-btn:hover .vzoom,.vthumb-btn:focus-visible .vzoom{opacity:1}
+.vimg-fail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;padding:8px;text-align:center;font-size:11px;font-weight:650;color:var(--text-2)}
+.vimg-fail .btn{font-size:11px;padding:5px 9px}
+.vcode-row{display:flex;gap:5px;align-items:center;margin-top:2px}
+.vcode-input{flex:1;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-size:12px;font-family:var(--mono);letter-spacing:.03em;outline:none}
+.vcode-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.vcode-input::placeholder{color:#c0b1a4;font-family:var(--sans);letter-spacing:0}
+.vcode-row .btn{flex:none;padding:7px 9px;font-size:11.5px}
+.vacts .btn.vnotion{flex:0 1 auto}
+
+/* 전체화면 크게 보기 (밝은 흰 배경 · 바코드 스캔하기 편하게) */
+.ga-lightbox{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#ffffff;color:#1f1a17}
+.ga-lb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #eee5db;background:#fff;flex:none}
+.ga-lb-title{font-size:15px;font-weight:850;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ga-lb-close{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #e8ddd2;background:#fff;color:#5b4c43;font-size:17px;line-height:1;cursor:pointer}
+.ga-lb-close:hover{border-color:var(--accent);color:var(--accent)}
+.ga-lb-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;position:relative;background:#fff;overflow:auto}
+.ga-lb-body img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:10px;box-shadow:0 10px 34px -18px rgba(0,0,0,.35)}
+.ga-lb-msg{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:13px;font-weight:650;color:var(--text-2);line-height:1.6}
+.ga-lb-cap{flex:none;text-align:center;font-size:11.5px;color:var(--muted);min-height:0}
+.ga-lb-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px calc(12px + var(--safe));border-top:1px solid #eee5db;background:#fff}
+.ga-lb-code{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--text);word-break:break-all;text-align:center}
+.ga-lb-code.empty{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.ga-lb-foot .btn:disabled{opacity:.45}
+@media (max-width:620px){ .vthumb-btn .vzoom{opacity:1} }
 
 /* ---------- 모달 ---------- */
 .modal{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:rgba(40,22,10,.5);padding:16px;backdrop-filter:blur(3px)}
@@ -400,6 +438,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <a href="https://whdhrdus07-beep.github.io/font-atelier/"><span class="e">🔤</span>폰트 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/cafe-atelier/"><span class="e">☕</span>카페 아틀리에</a>
       <a class="on" href="./" aria-current="page"><span class="e">🎟️</span>기프티콘 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/review-atelier/"><span class="e">✍️</span>후기 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cinema-atelier/"><span class="e">🎬</span>시네마 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/karaoke-atelier/"><span class="e">🎤</span>노래방 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/youtube-atelier/" data-owner-only hidden><span class="e">📺</span>유튜브 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden><span class="e">🗄️</span>아카이브 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/illustration-atelier/" data-owner-only hidden><span class="e">🎨</span>일러스트 아틀리에</a>
@@ -536,9 +577,14 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         <input type="search" id="vaultSearch" class="search" placeholder="🔍 이름 · 브랜드 · 메모 검색" aria-label="기프티콘 검색" autocomplete="off">
         <button class="btn primary" id="vaultAddBtn" type="button">+ 기프티콘 추가</button>
       </div>
+      <div class="notion-bar" id="notionBar">
+        <button class="btn primary" id="notionSyncBtn" type="button">🔄 노션에서 불러오기</button>
+        <label class="switch notion-used" title="노션에서 사용완료로 표시된 기프티콘도 함께 불러옵니다"><input type="checkbox" id="notionIncludeUsed"><span class="switch-ui"></span><span>사용완료 포함</span></label>
+        <span class="notion-status" id="notionStatus" role="status" aria-live="polite">🔄 노션에서 불러오기를 누르면 노션의 기프티콘 이미지를 그대로 보여 줘요.</span>
+      </div>
       <div class="vault-grid" id="vaultGrid"></div>
       <div class="empty" id="vaultEmpty" hidden>조건에 맞는 기프티콘이 없어요.</div>
-      <p class="note">노션 <b>기프티콘 사용기간</b> DB(<code>c1ab81aa-5534-4be0-85a9-ffcd4dc78f43</code>)의 미사용 5건과 최근 사용완료 2건이 초기 데이터로 들어 있어요. 여기서 바꾼 상태와 새로 추가한 쿠폰은 이 브라우저(<code>ga.vault.v1</code>)에 저장돼요.</p>
+      <p class="note">노션 <b>기프티콘 사용기간</b> DB(<code>c1ab81aa-5534-4be0-85a9-ffcd4dc78f43</code>)와 실시간으로 연동돼요. 운영자 모드에서 <b>🔄 노션에서 불러오기</b>를 누르면 노션에 있는 기프티콘 이미지를 그대로 보여 주고, 쿠폰번호·메모·직접 추가한 기프티콘은 이 브라우저(<code>ga.vault.v1</code>)에만 저장돼요. 노션 이미지 주소는 1시간쯤 지나면 만료되니 그때는 다시 불러와 주세요.</p>
     </div>
   </section>
 
@@ -625,7 +671,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         </select>
       </label>
       <label class="fld"><span>만료일 *</span><input id="vaExpiry" type="date"></label>
-      <label class="fld"><span>바코드 / 메모</span><input id="vaMemo" type="text" maxlength="60" placeholder="바코드 번호나 메모" autocomplete="off"></label>
+      <label class="fld"><span>메모 <em>선택</em></span><input id="vaMemo" type="text" maxlength="60" placeholder="예: 생일 선물 · 주말에 쓰기" autocomplete="off"></label>
+      <label class="fld fld-wide"><span>쿠폰번호 <em>선택 · 공백·하이픈을 빼고 숫자만 복사돼요</em></span><input id="vaCode" type="text" inputmode="numeric" maxlength="40" placeholder="1234 5678 9012 3456" autocomplete="off"></label>
     </div>
     <label class="fld"><span>이미지 첨부 <em>선택 · 자동 리사이즈</em></span><input id="vaImage" type="file" accept="image/*"></label>
     <div class="va-img-prev" id="vaImgPrev" hidden><img id="vaImgThumb" alt="첨부 이미지 미리보기"><button type="button" class="btn sm ghost" id="vaImgClear">지우기</button></div>
@@ -634,6 +681,23 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <button class="btn ghost" type="button" data-close>취소</button>
       <button class="btn primary" id="vaSubmit" type="button">추가하기</button>
     </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 기프티콘 크게 보기 (전체화면 · 흰 배경) ═══════════════ -->
+<div class="ga-lightbox" id="gaLightbox" role="dialog" aria-modal="true" aria-labelledby="gaLbTitle" hidden>
+  <div class="ga-lb-top">
+    <div class="ga-lb-title" id="gaLbTitle">기프티콘</div>
+    <button class="ga-lb-close" id="gaLbClose" type="button" aria-label="크게 보기 닫기">✕</button>
+  </div>
+  <div class="ga-lb-body" id="gaLbBody">
+    <img id="gaLbImg" alt="기프티콘 크게 보기" referrerpolicy="no-referrer" hidden>
+    <div class="ga-lb-msg" id="gaLbMsg" hidden></div>
+    <div class="ga-lb-cap" id="gaLbCap"></div>
+  </div>
+  <div class="ga-lb-foot">
+    <div class="ga-lb-code empty" id="gaLbCode"></div>
+    <button class="btn primary" id="gaLbCopy" type="button">📋 번호 복사</button>
   </div>
 </div>
 
@@ -661,6 +725,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   var K_FAKE = 'ga.fakeList.v1';
   var K_VAULT = 'ga.vault.v1';
   var K_EMAIL = 'ga.email.v1';
+  /* 노션 실시간 연동: 운영자 PIN 인증을 거친 Apps Script 중계(atelier-sync)를 통해서만 불러와요 */
+  var SYNC_EXEC_URL = 'https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec';
 
   function lsGetJson(k, def){
     try{ var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; }
@@ -1418,6 +1484,10 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   var vault = null;
   var vaultFilter = 'all', vaultQuery = '';
   var vaImageData = '';
+  /* 노션에서 받아 온 서명 이미지 URL(약 1시간 유효)은 메모리에만 둬요 · 저장소·동기화에는 넣지 않아요 */
+  var notionImages = {};
+  var notionState = { items: null, fetchedAt: '', fetchedAtMs: 0, loading: false, error: '', includeUsed: false };
+  var lbItemId = null;
 
   function loadVault(){
     if(vault) return vault;
@@ -1440,14 +1510,83 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     if(d <= 14) return { text:'D-' + d, cls:'d-orange' };
     return { text:'D-' + d, cls:'' };
   }
+  /* ── 노션 연동 도우미 ── */
+  function itemNotionKey(it){
+    if(!it) return '';
+    if(it.notionId) return String(it.notionId).replace(/-/g, '').toLowerCase();
+    var u = String(it.url || '').split(/[?#]/)[0].replace(/\/+$/, '');
+    var m = /([0-9a-f]{32})$/i.exec(u);
+    return m ? m[1].toLowerCase() : '';
+  }
+  function getSyncPin(){
+    try{ return String(localStorage.getItem('atelier.syncPin') || '').trim(); }catch(e){ return ''; }
+  }
+  function itemImages(it){
+    var k = itemNotionKey(it);
+    if(k && notionImages[k] && notionImages[k].length) return notionImages[k];
+    if(it && it.image) return [{ url: it.image, caption: '' }];
+    return [];
+  }
+  function cleanCouponCode(raw){
+    var s = String(raw || '').trim();
+    if(!s) return '';
+    var d = s.replace(/\D/g, '');
+    if(d) return d;
+    return s.replace(/[\s\-]/g, '');
+  }
+  function guessCategory(name){
+    var n = String(name || '');
+    if(/스타벅스|메가커피|이디야|빽다방|우지|투썸|파리바게뜨|파바|커피|카페|패스오더/.test(n)) return '카페';
+    if(/gs25|지에스25|세븐일레븐|이마트24|(^|\s)cu(\s|$)/i.test(n)) return '편의점';
+    if(/배민|배달/.test(n)) return '배달';
+    if(/비비큐|bbq|치킨|굽네|뿌링클|피자/i.test(n)) return '외식';
+    if(/다이소|이마트|상품권|쿠폰/.test(n)) return '생활';
+    return '기타';
+  }
+  function fmtSyncTime(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso || '');
+    var hh = pad2(d.getHours()), mm = pad2(d.getMinutes());
+    var t = new Date();
+    if(d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth() && d.getDate() === t.getDate()) return hh + ':' + mm;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hh + ':' + mm;
+  }
+  function copyCouponCode(raw, focusEl){
+    var code = cleanCouponCode(raw);
+    if(!code){ toast('쿠폰번호를 먼저 입력해 주세요'); if(focusEl){ try{ focusEl.focus(); }catch(e){} } return; }
+    copyText(code).then(function(ok){
+      if(ok) toast('📋 쿠폰번호를 복사했어요 (' + code.slice(0, 4) + '…)');
+      else toast('복사가 막혀 있어요. 번호를 길게 눌러 직접 복사해 주세요');
+    });
+  }
+
   function buildVaultCard(it){
     var card = el('article', 'vcard');
     card.setAttribute('data-id', it.id);
     card.setAttribute('data-status', it.status === 'used' ? 'used' : 'unused');
     var th = el('div', 'vthumb');
-    if(it.image){
-      var img = document.createElement('img'); img.src = it.image; img.alt = it.name + ' 이미지';
-      th.appendChild(img);
+    var pics = itemImages(it);
+    if(pics.length){
+      var zb = el('div', 'vthumb-btn');
+      zb.setAttribute('role', 'button'); zb.setAttribute('tabindex', '0');
+      zb.setAttribute('data-act', 'zoom'); zb.setAttribute('aria-label', (it.name || '기프티콘') + ' 이미지 크게 보기');
+      var img = document.createElement('img');
+      img.src = pics[0].url; img.alt = (it.name || '기프티콘') + ' 이미지'; img.loading = 'lazy';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.addEventListener('error', function(){
+        if(!zb.parentNode) return;
+        zb.innerHTML = '';
+        zb.removeAttribute('data-act'); zb.removeAttribute('role'); zb.removeAttribute('tabindex'); zb.removeAttribute('aria-label');
+        zb.style.cursor = 'default';
+        var fb = el('div', 'vimg-fail');
+        fb.appendChild(el('span', '', '🖼️ 이미지 주소가 만료됐어요'));
+        var rb = el('button', 'btn sm soft', '🔄 이미지 다시 불러오기'); rb.type = 'button'; rb.setAttribute('data-act', 'refreshimg');
+        fb.appendChild(rb);
+        zb.appendChild(fb);
+      });
+      zb.appendChild(img);
+      zb.appendChild(el('span', 'vzoom', '🔍 크게 보기'));
+      th.appendChild(zb);
     } else {
       th.appendChild(el('span', 'vemo', catEmoji(it.category)));
     }
@@ -1476,6 +1615,20 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var extra = [it.memo, it.barcode].filter(Boolean).join(' · ');
     if(extra) body.appendChild(el('div', 'vmeta memo', '📝 ' + extra));
 
+    /* 쿠폰번호 입력 + 숫자만 복사 */
+    var codeRow = el('div', 'vcode-row');
+    var cIn = document.createElement('input');
+    cIn.type = 'text'; cIn.className = 'vcode-input'; cIn.maxLength = 40; cIn.autocomplete = 'off';
+    cIn.setAttribute('inputmode', 'numeric');
+    cIn.setAttribute('data-code-for', it.id);
+    cIn.setAttribute('aria-label', (it.name || '기프티콘') + ' 쿠폰번호');
+    cIn.placeholder = '쿠폰번호 입력';
+    cIn.value = it.code || '';
+    codeRow.appendChild(cIn);
+    var cBtn = el('button', 'btn sm soft', '📋 번호 복사'); cBtn.type = 'button'; cBtn.setAttribute('data-act', 'copycode');
+    codeRow.appendChild(cBtn);
+    body.appendChild(codeRow);
+
     var acts = el('div', 'vacts');
     if(it.status === 'used'){
       var bUndo = el('button', 'btn sm ghost', '↩️ 사용 전'); bUndo.type = 'button'; bUndo.setAttribute('data-act', 'toggle');
@@ -1487,7 +1640,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var bDel = el('button', 'btn sm ghost', '🗑 삭제'); bDel.type = 'button'; bDel.setAttribute('data-act', 'del');
     acts.appendChild(bDel);
     if(it.url){
-      var a = el('a', 'btn sm ghost', '📝 노션'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      var a = el('a', 'btn sm ghost vnotion', '노션에서 열기 ↗'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       acts.appendChild(a);
     }
     body.appendChild(acts);
@@ -1539,10 +1692,218 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     $('vaultEmpty').hidden = list.length > 0;
   }
 
+  /* ── 노션 실시간 불러오기 · 병합 ── */
+  function setNotionStatus(text, kind){
+    var st = $('notionStatus'); if(!st) return;
+    st.textContent = text || '';
+    st.className = 'notion-status' + (kind ? ' ' + kind : '');
+  }
+  function updateNotionUI(){
+    var btn = $('notionSyncBtn');
+    if(btn){ btn.disabled = !!notionState.loading; btn.textContent = notionState.loading ? '⏳ 노션에서 불러오는 중…' : '🔄 노션에서 불러오기'; }
+    var chk = $('notionIncludeUsed'); if(chk) chk.checked = !!notionState.includeUsed;
+    if(notionState.loading){ setNotionStatus('노션에서 기프티콘과 이미지를 불러오는 중…', ''); return; }
+    if(notionState.error){ setNotionStatus(notionState.error, 'err'); return; }
+    if(!getSyncPin()){ setNotionStatus('운영자 PIN을 한 번 입력하면 이 탭에 들어올 때 노션 기프티콘을 자동으로 불러와요. (오른쪽 아래 🔄 동기화 → 🔐 운영자 PIN)', 'warn'); return; }
+    if(notionState.fetchedAt){
+      setNotionStatus('마지막 동기화 ' + fmtSyncTime(notionState.fetchedAt) + ' · 노션 ' + (notionState.items ? notionState.items.length : 0) + '건' + (notionState.includeUsed ? ' (사용완료 포함)' : ' (사용 전)'), 'ok');
+      return;
+    }
+    setNotionStatus('🔄 노션에서 불러오기를 누르면 노션의 기프티콘 이미지를 그대로 보여 줘요.', '');
+  }
+  function notionErrText(res, httpOk){
+    var e = res && res.error ? String(res.error) : '';
+    if(/NOTION_TOKEN/i.test(e)) return e;
+    if(/일치하지 않|pin/i.test(e)) return 'PIN이 일치하지 않아요. 🔄 동기화에서 운영자 PIN을 다시 인증한 뒤 불러와 주세요.';
+    if(/site 값이 필요/.test(e)) return '아직 노션 연동이 서버(Apps Script)에 배포되지 않았어요. 새 atelier-sync 배포 안내(README-notion-setup.md 3단계) 뒤 다시 시도해 주세요.';
+    if(!httpOk) return '노션 연동 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    return e || '노션에서 기프티콘을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+  function mergeNotionIntoVault(items){
+    loadVault();
+    var byKey = {};
+    for(var i = 0; i < vault.length; i++){
+      var k = itemNotionKey(vault[i]);
+      if(k) byKey[k] = vault[i];
+    }
+    var used = {}, changed = false;
+    for(var n = 0; n < items.length; n++){
+      var row = items[n] || {};
+      var key = String(row.id || '').replace(/-/g, '').toLowerCase();
+      if(!key) continue;
+      var expiry = parseDate(String(row.date || '').slice(0, 10)) ? String(row.date).slice(0, 10) : '';
+      var it = null;
+      if(byKey[key] && !used[byKey[key].id]) it = byKey[key];
+      if(!it){
+        /* 옛 seed 처럼 노션 주소가 없던 항목은 같은 이름으로 이어 줘요 */
+        for(var v = 0; v < vault.length; v++){
+          var cand = vault[v];
+          if(used[cand.id] || itemNotionKey(cand)) continue;
+          if(String(cand.name || '').trim() === String(row.name || '').trim()){ it = cand; break; }
+        }
+      }
+      var nStatus = row.status === 'used' ? 'used' : 'unused';
+      var edited = String(row.lastEdited || '');
+      if(it){
+        used[it.id] = true;
+        if(it.notionId !== row.id){ it.notionId = row.id; changed = true; }
+        if(row.name && it.name !== row.name){ it.name = row.name; changed = true; }
+        if(expiry && it.expiry !== expiry){ it.expiry = expiry; changed = true; }
+        if(row.url && it.url !== row.url){ it.url = row.url; changed = true; }
+        if(edited && it.notionEdited !== edited){
+          it.notionEdited = edited; changed = true;
+          if(it.status !== nStatus){
+            it.status = nStatus;
+            if(nStatus === 'used'){ if(!it.usedAt) it.usedAt = todayStr(); }
+            else { delete it.usedAt; }
+          }
+        }
+        if(it.notionUsage !== (row.usage || '')){ it.notionUsage = row.usage || ''; changed = true; }
+      } else {
+        var item = {
+          id: 'notion-' + key, notionId: row.id, notionEdited: edited, notionUsage: row.usage || '',
+          name: String(row.name || '').trim() || '이름 없음', brand: '', category: guessCategory(row.name),
+          expiry: expiry, status: nStatus, memo: '', barcode: '', code: '', image: '',
+          url: row.url || '', createdAt: todayStr()
+        };
+        if(nStatus === 'used') item.usedAt = todayStr();
+        vault.unshift(item);
+        byKey[key] = item; used[item.id] = true; changed = true;
+      }
+    }
+    if(changed) saveVault();
+  }
+  function fetchNotionGifticons(opts){
+    opts = opts || {};
+    if(!isOwner()) return;
+    var pin = getSyncPin();
+    if(!pin){ notionState.error = ''; updateNotionUI(); return; }
+    if(notionState.loading) return;
+    var inc = (opts.includeUsed !== undefined) ? !!opts.includeUsed : !!notionState.includeUsed;
+    notionState.loading = true;
+    notionState.error = '';
+    updateNotionUI();
+    fetch(SYNC_EXEC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'notion_gifticons', pin: pin, includeUsed: inc })
+    })
+    .then(function(r){
+      return r.text().then(function(t){ return { httpOk: !!(r && r.ok), text: t }; }, function(){ return { httpOk: false, text: '' }; });
+    })
+    .then(function(pack){
+      notionState.loading = false;
+      if(!isOwner()) return;                      /* 불러오는 사이에 운영자 모드를 끄면 버려요 */
+      var res = null;
+      try{ res = JSON.parse(pack.text); }catch(e){ res = null; }
+      if(!res || res.ok !== true){
+        notionState.error = notionErrText(res, pack.httpOk);
+        updateNotionUI();
+        return;                                   /* 실패해도 기존 로컬 보관함은 그대로 유지 */
+      }
+      var items = Array.isArray(res.items) ? res.items : [];
+      var nextImages = {};
+      for(var i = 0; i < items.length; i++){
+        var it = items[i] || {};
+        var k = String(it.id || '').replace(/-/g, '').toLowerCase();
+        if(!k) continue;
+        if(Array.isArray(it.images) && it.images.length){
+          var clean = [];
+          for(var j = 0; j < it.images.length; j++){ if(it.images[j] && it.images[j].url) clean.push(it.images[j]); }
+          if(clean.length) nextImages[k] = clean;
+        }
+      }
+      notionImages = nextImages;
+      notionState.items = items;
+      notionState.fetchedAt = res.fetchedAt || new Date().toISOString();
+      notionState.fetchedAtMs = Date.now();
+      notionState.includeUsed = inc;
+      notionState.error = '';
+      mergeNotionIntoVault(items);
+      renderVault();
+      updateEmailPreview();
+      updateNotionUI();
+      if(opts.reopenId){
+        var cur = null;
+        for(var q = 0; q < vault.length; q++){ if(vault[q].id === opts.reopenId){ cur = vault[q]; break; } }
+        if(cur) openLightbox(cur);
+      }
+      if(!opts.silent) toast('🔄 노션에서 기프티콘 ' + items.length + '건을 불러왔어요' + (inc ? ' (사용완료 포함)' : ''));
+    })
+    .catch(function(err){
+      notionState.loading = false;
+      notionState.error = '노션 연동 서버에 연결하지 못했어요: ' + (err && err.message ? err.message : String(err));
+      updateNotionUI();
+    });
+  }
+  function maybeAutoSyncNotion(){
+    if(!isOwner() || notionState.loading) return;
+    if(!getSyncPin()){ updateNotionUI(); return; }
+    if(notionState.items && (Date.now() - notionState.fetchedAtMs) < 60000) return;
+    fetchNotionGifticons({ includeUsed: notionState.includeUsed, silent: true });
+  }
+
+  /* ── 전체화면 크게 보기 ── */
+  function updateLbFoot(it){
+    var codeTxt = $('gaLbCode'), btn = $('gaLbCopy');
+    if(!codeTxt || !btn) return;
+    var raw = String((it && it.code) || '').trim();
+    if(raw){
+      var code = cleanCouponCode(raw) || raw;
+      codeTxt.textContent = '쿠폰번호 ' + code;
+      codeTxt.className = 'ga-lb-code';
+      btn.disabled = false;
+    } else {
+      codeTxt.textContent = '쿠폰번호가 아직 없어요 · 카드에서 입력할 수 있어요';
+      codeTxt.className = 'ga-lb-code empty';
+      btn.disabled = true;
+    }
+  }
+  function openLightbox(it){
+    if(!it) return;
+    var lb = $('gaLightbox'); if(!lb) return;
+    lbItemId = it.id;
+    $('gaLbTitle').textContent = it.name || '기프티콘';
+    var img = $('gaLbImg'), msg = $('gaLbMsg'), cap = $('gaLbCap');
+    msg.hidden = true; msg.innerHTML = '';
+    cap.textContent = '';
+    img.hidden = false; img.alt = (it.name || '기프티콘') + ' 크게 보기';
+    img.setAttribute('referrerpolicy', 'no-referrer');
+    var pics = itemImages(it);
+    if(pics.length){
+      img.onerror = function(){
+        img.hidden = true; img.onerror = null;
+        msg.hidden = false; msg.innerHTML = '';
+        msg.appendChild(el('span', '', '이미지 주소가 만료됐어요. 다시 불러오면 새 주소로 보여요.'));
+        var rb = el('button', 'btn primary', '🔄 이미지 다시 불러오기'); rb.type = 'button';
+        rb.addEventListener('click', function(){
+          msg.hidden = true; msg.innerHTML = '';
+          fetchNotionGifticons({ includeUsed: notionState.includeUsed, reopenId: lbItemId });
+        });
+        msg.appendChild(rb);
+      };
+      img.src = pics[0].url;
+      cap.textContent = pics[0].caption || '';
+    } else {
+      img.hidden = true; img.removeAttribute('src');
+      msg.hidden = false; msg.innerHTML = '';
+      msg.appendChild(el('span', '', '표시할 이미지가 없어요.'));
+    }
+    updateLbFoot(it);
+    lb.hidden = false;
+    setTimeout(function(){ try{ $('gaLbClose').focus(); }catch(e){} }, 30);
+  }
+  function closeLightbox(){
+    var lb = $('gaLightbox'); if(!lb || lb.hidden) return;
+    lb.hidden = true; lbItemId = null;
+    var img = $('gaLbImg'); if(img){ img.onerror = null; img.removeAttribute('src'); }
+    var msg = $('gaLbMsg'); if(msg){ msg.hidden = true; msg.innerHTML = ''; }
+  }
+
   /* 기프티콘 추가 모달 */
   function openAddModal(){
     $('vaName').value = ''; $('vaBrand').value = ''; $('vaCategory').value = '카페';
-    $('vaExpiry').value = addDaysStr(30); $('vaMemo').value = '';
+    $('vaExpiry').value = addDaysStr(30); $('vaMemo').value = ''; $('vaCode').value = '';
     $('vaImage').value = ''; $('vaErr').textContent = '';
     vaImageData = ''; $('vaImgPrev').hidden = true; $('vaImgThumb').removeAttribute('src');
     $('vaultAddModal').classList.add('open');
@@ -1558,7 +1919,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var item = {
       id: 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name, brand: $('vaBrand').value.trim(), category: $('vaCategory').value || '기타',
-      expiry: expiry, status: 'unused', memo: $('vaMemo').value.trim(), barcode: '',
+      expiry: expiry, status: 'unused', memo: $('vaMemo').value.trim(), barcode: '', code: $('vaCode').value.trim(),
       image: vaImageData || '', url: '', createdAt: todayStr()
     };
     vault.unshift(item);
@@ -1599,14 +1960,56 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     });
     $('vaSubmit').addEventListener('click', submitAdd);
 
+    /* 노션 실시간 연동 UI */
+    if($('notionSyncBtn')) $('notionSyncBtn').addEventListener('click', function(){
+      if(!isOwner()) return;
+      if(!getSyncPin()){ toast('먼저 🔄 동기화 → 🔐 운영자 PIN 인증을 해 주세요'); updateNotionUI(); return; }
+      fetchNotionGifticons({ includeUsed: notionState.includeUsed });
+    });
+    if($('notionIncludeUsed')) $('notionIncludeUsed').addEventListener('change', function(){
+      if(!isOwner()) return;
+      notionState.includeUsed = !!$('notionIncludeUsed').checked;
+      if(getSyncPin()) fetchNotionGifticons({ includeUsed: notionState.includeUsed });
+      else updateNotionUI();
+    });
+
+    /* 쿠폰번호 입력: 누를 때마다 ga.vault.v1 에 바로 저장 */
+    $('vaultGrid').addEventListener('input', function(e){
+      var inp = e.target && e.target.closest ? e.target.closest('.vcode-input') : null; if(!inp) return;
+      var id = inp.getAttribute('data-code-for'); if(!id) return;
+      loadVault();
+      for(var k = 0; k < vault.length; k++){
+        if(vault[k].id === id){ vault[k].code = String(inp.value || '').slice(0, 40); saveVault(); break; }
+      }
+    });
+    $('vaultGrid').addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      var z = e.target && e.target.closest ? e.target.closest('.vthumb-btn[data-act="zoom"]') : null; if(!z) return;
+      e.preventDefault();
+      var card = z.closest('.vcard'); var id = card && card.getAttribute('data-id'); if(!id) return;
+      loadVault();
+      for(var k = 0; k < vault.length; k++){ if(vault[k].id === id){ openLightbox(vault[k]); break; } }
+    });
+
     $('vaultGrid').addEventListener('click', function(e){
-      var b = e.target.closest('button[data-act]'); if(!b) return;
+      var b = e.target.closest('[data-act]'); if(!b) return;
       var card = b.closest('.vcard'); var id = card && card.getAttribute('data-id'); if(!id) return;
       loadVault();
       var it = null; for(var k = 0; k < vault.length; k++){ if(vault[k].id === id){ it = vault[k]; break; } }
       if(!it) return;
       var act = b.getAttribute('data-act');
-      if(act === 'toggle'){
+      if(act === 'zoom'){
+        openLightbox(it);
+      } else if(act === 'refreshimg'){
+        if(!getSyncPin()){ toast('🔄 동기화에서 운영자 PIN을 한 번 입력해 주세요'); return; }
+        toast('🔄 노션에서 이미지를 다시 불러오는 중…');
+        fetchNotionGifticons({ includeUsed: notionState.includeUsed, silent: true });
+      } else if(act === 'copycode'){
+        var inp = card.querySelector('.vcode-input');
+        var codeVal = inp ? inp.value : (it.code || '');
+        it.code = String(codeVal || '').slice(0, 40); saveVault();
+        copyCouponCode(codeVal, inp);
+      } else if(act === 'toggle'){
         if(it.status === 'used'){ it.status = 'unused'; delete it.usedAt; toast('↩️ ' + it.name + ' · 사용 전으로 되돌렸어요'); }
         else { it.status = 'used'; it.usedAt = todayStr(); toast('✅ ' + it.name + ' · 사용완료로 옮겼어요'); }
         saveVault(); renderVault();
@@ -1616,6 +2019,21 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         saveVault(); renderVault();
         toast('🗑 삭제했어요');
       }
+    });
+
+    /* 크게 보기 모달 */
+    if($('gaLbClose')) $('gaLbClose').addEventListener('click', closeLightbox);
+    if($('gaLightbox')) $('gaLightbox').addEventListener('click', function(e){
+      if(e.target === $('gaLightbox') || e.target === $('gaLbBody')) closeLightbox();
+    });
+    if($('gaLbCopy')) $('gaLbCopy').addEventListener('click', function(){
+      if(!lbItemId) return;
+      loadVault();
+      var it = null; for(var k = 0; k < vault.length; k++){ if(vault[k].id === lbItemId){ it = vault[k]; break; } }
+      if(it) copyCouponCode(it.code, null);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && $('gaLightbox') && !$('gaLightbox').hidden) closeLightbox();
     });
   }
 
@@ -1762,6 +2180,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
      운영자 모드 전환 · 탭
      ========================================================= */
   function clearOwnerView(){
+    closeLightbox();
+    notionImages = {};
+    notionState.items = null; notionState.fetchedAt = ''; notionState.fetchedAtMs = 0; notionState.loading = false; notionState.error = '';
     if($('vaultGrid')) $('vaultGrid').innerHTML = '';
     if($('vaultEmpty')) $('vaultEmpty').hidden = true;
     ['statUnused','statSoon','statUsed','topUnused','topUsed'].forEach(function(id){ var e = $(id); if(e) e.textContent = '—'; });
@@ -1773,13 +2194,14 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     if($('emMailto')) $('emMailto').setAttribute('href', '#');
     if($('emSaved')) $('emSaved').textContent = '';
     emPreview = { subject:'', body:'', to:'' };
+    updateNotionUI();
   }
   var lastOwner = null;
   function syncOwnerState(force){
     var on = isOwner();
     if(!force && on === lastOwner) return;
     lastOwner = on;
-    if(on){ renderVault(); renderEmail(); }
+    if(on){ renderVault(); renderEmail(); updateNotionUI(); if($('panel-vault') && !$('panel-vault').hidden) maybeAutoSyncNotion(); }
     else clearOwnerView();
   }
 
@@ -1792,7 +2214,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       if(t){ t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }
       if(p) p.hidden = !on;
     }
-    if(name === 'vault' && isOwner()) renderVault();
+    if(name === 'vault' && isOwner()){ renderVault(); updateNotionUI(); maybeAutoSyncNotion(); }
     if(name === 'email' && isOwner()) updateEmailPreview();
   }
   function initTabs(){
@@ -2591,10 +3013,18 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
     }catch(e){}
     return false;
   }
-  /* 피드백·방문자 코드 동기화·배포 확인(ping)은 운영자 PIN 동기화가 아니므로 이 가드가 건드리지 않습니다.
-     (방문자 코드 동기화가 성공해도 운영자 모드를 켜지 않고, 3회 오류 잠금에도 막히지 않아요) */
+  /* 피드백·방문자 코드 동기화·노션 조회·배포 확인(ping)은 운영자 PIN 동기화가 아니므로 이 가드가 건드리지 않습니다.
+     (방문자 코드 동기화가 성공해도 운영자 모드를 켜지 않고, 3회 오류 잠금에도 막히지 않아요.
+      노션 자동 조회는 탭에 들어올 때도 조용히 나가므로, 오래된 PIN으로 자동 조회가 반복돼도 PIN 잠금 횟수를 쓰지 않아요) */
+  function isNotionRequest(init){
+    try{
+      var b = init && init.body;
+      if(typeof b === "string") return /"action"\s*:\s*"notion_gifticons"/i.test(b);
+    }catch(e){}
+    return false;
+  }
   function isNotSync(url, init){
-    return isFeedbackRequest(init) || isGuestRequest(init) || /[?&]action=(ping|guest_load|guest_save)(&|$)/i.test(String(url || ""));
+    return isFeedbackRequest(init) || isGuestRequest(init) || isNotionRequest(init) || /[?&]action=(ping|guest_load|guest_save|notion_gifticons)(&|$)/i.test(String(url || ""));
   }
 
   /* ── 화면 반영 ── */
